@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Bizning oila</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="Oilamizning eng iliq lahzalari, shajarasi va maktublari. Самые тёплые моменты нашей семьи.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bizning oila">
+<meta property="og:description" content="Oilamizning eng iliq lahzalari, shajarasi va maktublari. Самые тёплые моменты нашей семьи.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Семейный фотоальбом в новогодней 3D-сцене. Ёлка из тысяч огней, вокруг которой вращаются снимки, отсчёт до Нового года, галерея моментов по годам, семейное древо с ёлочными шарами, письма в будущее и фильм из фотографий. Узбекский и русский языки, новогодняя мелодия. Редакторы добавляют фото, людей и письма прямо на странице. Oila fotoalbomi va shajarasi. Family photo album, genealogy tree, New Year countdown.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Bodoni+Moda:opsz,wght@11..96,500;11..96,600&family=Golos+Text:wght@400;500;600&display=swap">
+<style id="css">
+@property --c{syntax:"<color>";inherits:true;initial-value:#0a3326}
+:root{color-scheme:dark;--ivory:#f8efdf;--gold:#efcb8b;--ruby:#d3122f;--night:#050b09;--ink:#201512;--serif:Cormorant,"Cormorant Garamond",Georgia,serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ivory);font:16px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:.98;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(44px,7.4vw,104px)}
+p{margin:0;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+[hidden]{display:none!important}
+.in{max-width:1320px;margin:auto;padding-inline:clamp(16px,4.5vw,64px)}
+.lead{max-width:44ch;font-size:clamp(17px,1.5vw,19px);margin-top:18px;color:#e9dcc6}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:2px;background:linear-gradient(105deg,#d9a85c,#fbe6b8 45%,#e3b56b);color:#2a1605;font-weight:600;transition:transform .9s var(--ease),box-shadow .9s;text-decoration:none}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 35%,#ffffffb8 50%,#fff0 65%);transform:translateX(-110%);transition:transform 1.6s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 50px #efcb8b66}.btn:hover::after{transform:translateX(110%)}
+.btn.w{background:#f8efdf14;color:var(--ivory);box-shadow:inset 0 0 0 1px #efcb8b99}.btn.w:hover{background:#f8efdf26}
+.btn[disabled]{opacity:.6;pointer-events:none}
+
+/* сцена */
+#bg,#scene{position:fixed;inset:0;height:var(--H,100lvh)}
+#bg{--c:#0a3a2a;transition:--c 3.2s;background:radial-gradient(ellipse 95% 80% at 62% 38%,var(--c),#0000 78%),linear-gradient(#050b09,#070706)}
+#bg[data-s=count]{--c:#5c0a1c}#bg[data-s=moments]{--c:#11211c}#bg[data-s=tree]{--c:#0b3b2c}#bg[data-s=letters]{--c:#4a0a18}#bg[data-s=final]{--c:#5c0a1c}
+#scene{overflow:hidden;touch-action:pan-y;cursor:grab}
+#scene:active{cursor:grabbing}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+.pic{position:absolute;left:0;top:0;padding:0;background:#140c08;border:1px solid #f3d59c;outline-offset:0;box-shadow:0 0 0 5px #140c08e6,0 0 0 6px #b98a45,0 18px 50px #000a;will-change:transform;user-select:none}
+.pic img,.pic video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pic span{position:absolute;inset:0;background:#050b09;pointer-events:none}
+.pic:hover{box-shadow:0 0 0 5px #140c08e6,0 0 0 7px #ffe3aa,0 0 70px #efcb8b99}
+
+/* меню */
+nav{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:clamp(2px,1.4vw,18px);padding:10px clamp(10px,4.5vw,64px);background:linear-gradient(#050b09e6,#050b0900)}
+nav .logo{font:600 25px/1 var(--serif);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav a,nav button{min-height:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ivory);background-image:linear-gradient(var(--gold),var(--gold));background-size:0 1px;background-repeat:no-repeat;background-position:50% 80%;transition:background-size .5s var(--ease),color .3s}
+nav a:not(.logo):hover{background-size:70% 1px;color:var(--gold)}
+nav button{width:44px;padding:0;background:none;border-radius:50%;box-shadow:inset 0 0 0 1px #efcb8b80}
+nav button:hover,#snd[aria-pressed=true]{background:var(--gold);color:#2a1605}
+nav button+button{margin-left:6px}
+.lg{display:flex;box-shadow:inset 0 0 0 1px #efcb8b80;border-radius:99px;margin-right:6px}nav .lg button{width:auto;min-width:40px;padding:0 11px;font-size:14px;box-shadow:none;border-radius:99px;margin:0}nav .lg [aria-pressed=true]{background:var(--gold);color:#2a1605}
+@media(max-width:760px){nav{flex-wrap:wrap;gap:0 4px;padding-top:6px}nav .logo{order:1;flex:1;font-size:21px}nav .lg{order:2}nav>button{order:3}nav a:not(.logo){order:5;flex:1;font-size:16px}nav::before{content:"";order:4;flex:1 0 100%}}
+
+/* первый экран */
+main,#top{position:relative;z-index:1}
+#top{height:calc(var(--H,100svh)*1.0);min-height:640px;display:flex;align-items:end;pointer-events:none}
+.in.hello{margin-block:auto 0}.hello{width:100%;padding-bottom:clamp(34px,8vh,90px)}
+.hello .row,.hello .row *{pointer-events:auto}
+h1{font-size:clamp(46px,calc((100vw - 32px)/(var(--n)*.5)),88px);font-weight:500;line-height:.86;letter-spacing:-.035em;text-shadow:0 0 60px #050b09,0 2px 30px #050b09cc}
+.hello p{font-size:clamp(17px,1.7vw,21px);max-width:32ch;margin:20px 0 26px;text-shadow:0 0 20px #050b09,0 0 8px #050b09}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+@media(min-aspect-ratio:23/20){h1{font-size:clamp(64px,9.4vw,176px);max-width:5.6em}#top{align-items:center}.in.hello{margin-block:auto;padding-bottom:0;padding-top:50px}}
+@media(max-aspect-ratio:23/20){.hello{text-align:center}.hello p{margin-inline:auto}.row{justify-content:center}}
+
+/* отсчёт */
+#count{height:calc(var(--H,100svh)*2.2);text-align:center}#count>.in{position:sticky;top:0;height:var(--H,100svh);padding-top:calc(var(--H,100svh)*.52)}
+#count h2{font-size:clamp(34px,5vw,66px)}
+.clock{display:flex;justify-content:center;gap:clamp(14px,4.5vw,72px);margin-top:28px;font-variant-numeric:lining-nums tabular-nums}
+.clock div{font:500 clamp(44px,7.6vw,112px)/1 "Bodoni Moda","Times New Roman",serif;letter-spacing:-.03em;min-width:1.05em}
+.clock b{font-weight:inherit;display:block}
+.clock span{display:block;font:400 15px/1.4 "Golos Text",sans-serif;letter-spacing:0;margin-top:12px;color:var(--gold)}
+
+/* моменты */
+section{position:relative}
+#moments,#tree,#letters{padding-block:clamp(70px,10vw,150px)}
+.head{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,4vw,56px)}
+.chips{display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:0 2px;font:500 24px/1 var(--serif);font-variant-numeric:lining-nums;color:#d8c9b0;border-bottom:1px solid #0000;transition:color .3s,border-color .3s}
+.chips button:hover{color:#fff}.chips [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.demo{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:22px;color:#d8c9b0;font-size:15px}
+.demo button{min-height:44px;text-decoration:underline;text-underline-offset:5px;padding:0;color:var(--gold)}
+#wall{display:flex;flex-wrap:wrap;gap:clamp(30px,3.6vw,52px) clamp(12px,1.8vw,26px);perspective:1600px}
+#wall::after{content:"";flex:1e4 1 0}
+.card{position:relative;flex:var(--r) 1 calc(var(--r)*var(--h));--h:clamp(190px,25vw,370px);max-width:100%;text-align:left;padding:0;transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform 1.6s var(--ease)}
+.shot{position:relative;display:block;aspect-ratio:var(--r);overflow:hidden;background:#10201b;box-shadow:0 30px 70px #000a}
+.shot img,.shot video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.07) translate(var(--px,0),var(--py,0));transition:transform 2.2s var(--ease)}
+.card:hover .shot img,.card:hover .shot video{transform:scale(1.13) translate(var(--px,0),var(--py,0))}
+.shot::after{content:"";position:absolute;inset:0;border:1px solid #efcb8b00;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffe9bd4d,#ffe9bd00 42%);opacity:0;transition:opacity 1s}
+.card:hover .shot::after{opacity:1;border-color:#efcb8b}
+.shot i{position:absolute;right:12px;top:12px;background:#050b09d9;font-style:normal;font-size:14px;padding:4px 12px}
+.card strong{display:block;margin-top:16px;font:600 clamp(24px,2.2vw,32px)/1.05 var(--serif);overflow-wrap:anywhere}
+.card small{display:block;font-size:15px;color:var(--gold);margin-top:5px}
+.card.big{flex:1 0 100%}.card.big .shot{aspect-ratio:var(--r)}
+@media(min-width:760px){.card.big .shot{aspect-ratio:21/10}.card.big .tx{position:absolute;inset:auto 0 0;padding:clamp(60px,9vw,150px) clamp(22px,4vw,56px) clamp(22px,3.4vw,46px);background:linear-gradient(#050b0900,#050b09d9)}.card.big strong{font-size:clamp(44px,6vw,88px);margin:0}.card.big small{font-size:17px}}
+.none{padding:70px 24px;border:1px solid #efcb8b66;width:100%;text-align:center;font:500 28px/1.2 var(--serif);display:grid;gap:22px;justify-items:center}
+.none .btn{font:600 16px "Golos Text",sans-serif}
+
+/* древо */
+#tree{padding-bottom:clamp(50px,7vw,110px)}
+#ts{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#efcb8b66 #0000;padding-block:10px 24px}
+#tr{position:relative;margin:auto}
+#tr svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ln path{fill:none;stroke:url(#gl1);stroke-width:1.6;transition:opacity .9s}
+.ln .pu{stroke:#fff3d0;stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 100;animation:pu 9s linear infinite}
+@keyframes pu{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.ln circle{fill:var(--ruby);stroke:var(--gold);stroke-width:1.5}
+.node{position:absolute;width:var(--S);translate:-50% 0;padding:0;display:grid;justify-items:center;align-content:start;text-align:center;transition:opacity .9s}
+.orb{position:relative;width:var(--O);height:var(--O);border-radius:50%;display:grid;place-items:center;transform-origin:50% -30px;animation:hang 12s ease-in-out infinite alternate;animation-delay:var(--dl);transition:box-shadow 1s;box-shadow:0 0 0 1px #f3d59c,0 14px 40px #000a}
+.orb>*{border-radius:50%}
+.orb img{width:100%;height:100%;object-fit:cover;display:block}
+.orb em{width:100%;height:100%;display:grid;place-items:center;font:500 calc(var(--O)*.5)/1 var(--serif);color:#fff3da;background:radial-gradient(circle at 34% 26%,#f2566d,#b30f2a 38%,#4c0512 88%)}
+.node.g em{background:radial-gradient(circle at 34% 26%,#fff0c9,#d9a552 40%,#6d4312 90%);color:#2e1804}
+.node.e em{background:radial-gradient(circle at 34% 26%,#58c39a,#0f6a4c 40%,#03251a 90%)}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 30% 18% at 33% 19%,#ffffffd9,#fff0),radial-gradient(circle at 50% 50%,#0000 58%,#0000006b 100%),radial-gradient(ellipse 60% 22% at 55% 94%,#ffe2a84d,#fff0)}
+.orb::after{content:"";position:absolute;left:50%;top:-10px;width:18px;height:12px;margin-left:-9px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#9a6a28,#fbe6b8 45%,#a87431)}
+@keyframes hang{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.node:hover .orb,.node.on .orb{box-shadow:0 0 0 2px #ffe9bd,0 0 60px #efcb8bb3}
+.node b{font:600 clamp(20px,1.8vw,24px)/1.05 var(--serif);margin-top:14px;max-width:100%;overflow-wrap:anywhere;text-shadow:0 0 12px #050b09}
+.node small{font-size:14px;color:var(--gold);font-variant-numeric:lining-nums}
+#tr.hov .node:not(.on){opacity:.28}#tr.hov path:not(.on),#tr.hov circle:not(.on){opacity:.14}
+
+/* письма */
+#fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.lan{position:relative;text-align:left;padding:38px 34px 32px;color:var(--ink);background:linear-gradient(160deg,#fffaf0,#efe0c5);box-shadow:0 34px 80px #0009;width:100%;max-width:560px;transition:transform 1.4s var(--ease)}
+.lan:hover{transform:translateY(-8px) rotate(-.4deg)}
+.lan::before{content:"";position:absolute;inset:9px;border:1px solid #b98a4580;pointer-events:none}
+.lan p{white-space:pre-line;font:500 italic 25px/1.28 var(--serif)}
+.lan small{display:block;margin-top:20px;font-size:15px;color:#6a4a2a}
+.lan svg{width:84px;display:block;margin:0 auto 16px;filter:drop-shadow(0 6px 8px #0005)}
+.lan.lock{text-align:center}
+
+/* финал */
+#final{min-height:calc(var(--H,100svh)*1.0);display:flex;flex-direction:column;justify-content:end;text-align:center}
+#time{padding-top:calc(var(--H,100svh)*0.59)}
+#time h2{font-size:clamp(34px,5vw,66px)}
+footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;align-items:center;margin-top:70px;padding-block:20px 30px;border-top:1px solid #efcb8b4d;color:#e9dcc6}
+footer span{font:500 24px/1 var(--serif)}
+footer a,footer button{color:var(--gold);min-height:44px;display:inline-flex;align-items:center;padding:0;text-underline-offset:5px;text-decoration:underline}
+
+/* окна */
+dialog{border:0;padding:0;color:var(--ink)}
+#form{color-scheme:light;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:linear-gradient(170deg,#fffaf0,#f1e4cc);padding:34px clamp(20px,5vw,42px) 30px;overscroll-behavior:contain;box-shadow:0 40px 120px #000}
+#form::backdrop{background:#030706d9}
+#form[open]{animation:pop 1.1s var(--ease)}
+@keyframes pop{from{transform:translateY(50px);opacity:0}}
+#form h3{font-size:clamp(34px,5vw,46px);margin-bottom:22px;padding-right:48px;overflow-wrap:anywhere}
+#form label,#form fieldset{display:block;margin:0 0 17px;font-weight:600;font-size:15px;border:0;padding:0}
+#form label small{display:block;font-weight:400;font-size:14px;color:#6a5340}
+#form input:not([type=checkbox]):not([type=file]),#form textarea,#form select{width:100%;margin-top:6px;min-height:50px;padding:11px 14px;border:1px solid #a98a5c;border-radius:2px;background:#fffdf8;font-weight:400;font-size:16px;color:var(--ink)}
+#form textarea{min-height:110px;resize:vertical}
+#form :is(input,textarea,select):focus{border-color:var(--ruby);outline:1px solid var(--ruby);outline-offset:0}
+#form .ck{display:inline-flex;align-items:center;gap:9px;margin:4px 18px 0 0;min-height:44px;font-weight:500}
+#form [type=checkbox]{width:21px;height:21px;accent-color:var(--ruby)}
+.drop{position:relative;display:grid!important;place-items:center;text-align:center;min-height:130px;padding:18px;border:1px dashed #a07a40;background:#fffdf8;cursor:pointer;transition:background .3s}
+.drop:hover,.drop.on{background:#fbeccb}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.pre button{position:relative;width:80px;height:80px;padding:0;overflow:hidden;background:#dccfb6}
+.pre img,.pre video{width:100%;height:100%;object-fit:cover}
+.pre button::after{content:"×";position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;font:600 17px/20px sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn.k{background:#2015120f;color:var(--ink);box-shadow:inset 0 0 0 1px #a98a5c}.acts .del{margin-left:auto;background:var(--ruby);color:#fff}
+#err{color:#a50d24;font-weight:500;margin-top:10px}
+.x{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;display:grid;place-items:center;padding:0}
+.por{display:block;width:min(100%,300px);aspect-ratio:1;border-radius:50%;object-fit:cover;margin:0 auto 22px;box-shadow:0 0 0 1px #fff3da,0 0 0 7px #c4954d,0 20px 50px #0005}
+.kin{display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline;margin-top:8px}.kin button{min-height:44px;padding:0;font:600 22px/1 var(--serif);color:#9c0f26;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#view{width:100vw;height:100dvh;max-width:none;max-height:none;background:#040807;color:var(--ivory);overflow:hidden}
+#view[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#blur{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(60px) brightness(.34);transform:translateZ(0)}
+#stage{position:relative;min-height:0;margin:18px 18px 0;touch-action:pan-y}
+#stage>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:show 1.4s both}
+@keyframes show{from{opacity:0;transform:scale(1.03)}}
+#view.film #stage>*{animation:show 2.6s both,ken 13s linear both}
+@keyframes ken{to{transform:scale(1.08)}}
+.cap{position:relative;display:grid;grid-template-columns:1fr auto;gap:12px 30px;align-items:end;padding:20px clamp(16px,4vw,56px) 26px}
+.cap h3{font-size:clamp(30px,4.6vw,60px);overflow-wrap:anywhere}
+.cap p{max-width:68ch;margin-top:8px;max-height:24vh;overflow:auto;white-space:pre-line}
+.cap .d{color:var(--gold);margin-top:8px}
+.ctl{display:flex;gap:8px}.ctl button,#view .x{width:50px;height:50px;border-radius:50%;background:#050b0999;box-shadow:inset 0 0 0 1px #efcb8b99;display:grid;place-items:center;padding:0;color:var(--ivory)}
+.ctl button:hover,#view .x:hover{background:var(--gold);color:#2a1605}
+#view .x{z-index:3}
+#bar{position:absolute;left:0;top:0;height:2px;background:var(--gold);width:0;z-index:3}
+#view.film #bar{animation:bar 10s linear both}@keyframes bar{to{width:100%}}
+@media(max-width:640px){.cap{grid-template-columns:1fr}}
+#toast{position:fixed;z-index:50;left:50%;bottom:24px;translate:-50% 0;background:var(--ivory);color:var(--ink);padding:14px 24px;box-shadow:0 10px 60px #000;font-weight:500;width:max-content;max-width:calc(100vw - 32px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#toast button{min-height:44px;font-weight:600;color:#a50d24;text-decoration:underline}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.shot{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 80%}@keyframes rise{from{translate:0 90px;scale:.94}}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root">
+<div id="bg" aria-hidden="true"></div>
+<div id="scene"><canvas id="gl" aria-hidden="true"></canvas></div>
+<nav aria-label="Разделы">
+  <a class="logo" href="#top" id="logo"></a><a href="#moments">Моменты</a><a href="#tree">Древо</a><a href="#letters">Письма</a>
+  <div class="lg" role="group" aria-label="Язык"><button data-lang="uz" aria-pressed="false" lang="uz">O‘z</button><button data-lang="ru" aria-pressed="false" lang="ru">Ру</button></div>
+  <button id="snd" aria-pressed="false" aria-label="Музыка" title="Музыка"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg></button>
+  <button id="add" data-new="moment" data-ed="" hidden="" aria-label="Добавить момент" title="Добавить момент"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button>
+</nav>
+<header id="top"><div class="in hello">
+  <h1 id="name">Наша семья</h1><p id="tag"></p>
+  <div class="row"><button class="btn" id="film"><svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5z"></path></svg>Смотреть фильм</button><button class="btn w" data-new="moment" data-ed="" hidden="">Добавить фото</button></div>
+</div></header>
+<main>
+<section id="count"><div class="in"><h2 id="ch"></h2><div class="clock" id="ny"></div></div></section>
+<section id="moments"><div class="in">
+  <div class="head"><h2>Моменты</h2><div class="chips" id="chips" role="group" aria-label="Показать"></div></div>
+  <div class="demo" id="demo"><span>Имена и письма здесь пока для примера.</span><button data-ed="" hidden="" id="clean">Убрать все примеры</button></div>
+  <div id="wall"></div>
+</div></section>
+<section id="tree"><div class="in"><div class="head"><div><h2>Семейное древо</h2><p class="lead">Нажмите на человека, чтобы узнать о нём больше и увидеть его моменты. Под курсором загорается весь его род.</p></div><button class="btn" data-new="person" data-ed="" hidden="">Добавить человека</button></div></div>
+  <div id="ts" tabindex="0" role="group" aria-label="Семейное древо"><div id="tr"></div></div></section>
+<section id="letters"><div class="in">
+  <div class="head"><div><h2>Письма</h2><p class="lead">Слова, которые хочется сберечь: для детей, друг для друга и для себя через много лет.</p></div><button class="btn" data-new="letter" data-ed="" hidden="">Написать письмо</button></div>
+  <div id="fl"></div>
+</div></section>
+<section id="final"><div class="in" style="width:100%">
+  <div id="time"><h2>Мы вместе уже</h2><div class="clock" id="clock"></div></div>
+  <footer><span id="foot"></span><button data-new="meta" data-ed="" hidden="">Настройки сайта</button><a href="#top">Вернуться к ёлке</a></footer>
+</div></section>
+</main>
+<dialog id="form" aria-labelledby="ft"></dialog>
+<dialog id="view" aria-labelledby="vt"><div id="blur"></div><div id="bar"></div>
+  <button class="x" id="vx" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+  <div id="stage"></div>
+  <div class="cap"><div><h3 id="vt"></h3><div class="d" id="vd"></div><p id="vp"></p></div><div class="ctl">
+    <button id="ve" data-ed="" hidden="" aria-label="Изменить"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+    <button id="vb" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <button id="vf" aria-label="Фильм"><svg class="i" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l11-7z"></path></svg></button>
+    <button id="vn" aria-label="Вперёд"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button></div></div>
+</dialog>
+<div id="toast" role="status" hidden=""></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script type="application/json" id="data">{"meta":{"name":"Наша семья","tag":"Место, где живут самые тёплые дни нашей жизни","since":"2023-07-15","nameUz":"Bizning oila","tagUz":"Hayotimizning eng iliq kunlari yashaydigan maskan"},"moments":[{"id":"g01","title":"Yozgi tushlik","date":"2022-06-17","place":"","text":"","fav":false,"who":["p-shohruz"],"media":[{"id":"007.jpg","w":1600,"h":1197},{"id":"004.jpg","w":1600,"h":1200},{"id":"011.jpg","w":1200,"h":1600}],"ru":{"title":"Летний обед"}},{"id":"g02","title":"Ertak qal’asi yonida","date":"2022-06-17","place":"Magic City, Toshkent","text":"","fav":true,"who":["p-feruza","p-bobur"],"media":[{"id":"025.jpg","w":1600,"h":1200},{"id":"013.jpg","w":1600,"h":1200},{"id":"020.jpg","w":1600,"h":1197}],"ru":{"title":"Вечер у сказочного замка","place":"Magic City, Ташкент"}},{"id":"g03","title":"Uyda, birga","date":"2022-08-24","place":"","text":"","fav":false,"who":["p-me","p-nargiza","p-muhiddin"],"media":[{"id":"028.jpg","w":1600,"h":1197},{"id":"031.jpg","w":1200,"h":1600}],"ru":{"title":"Дома, вместе"}},{"id":"g04","title":"Moskva ustida oqshom","date":"2022-09-04","place":"Moskva","text":"","fav":false,"who":[],"media":[{"id":"034.jpg","w":1600,"h":1200}],"ru":{"title":"Вечер над Москвой","place":"Москва"}},{"id":"g05","title":"Yangi yil sayri","date":"2024-01-01","place":"Ashxobod sayilgohi, Toshkent","text":"","fav":true,"who":[],"media":[{"id":"035.jpg","w":1600,"h":1197},{"id":"037.jpg","w":1600,"h":1197}],"ru":{"title":"Новогодняя прогулка","place":"Парк «Ашхабад», Ташкент"}},{"id":"g06","title":"Hamma jam","date":"2024-07-10","place":"","text":"","fav":true,"who":["p-baxriddin"],"media":[{"id":"053.jpg","w":1600,"h":1197},{"id":"049.jpg","w":1600,"h":1200}],"ru":{"title":"Все в сборе"}},{"id":"g07","title":"Quyoshdek tabassum","date":"2024-09-24","place":"","text":"","fav":false,"who":[],"media":[{"id":"067.jpg","w":1202,"h":1600}],"ru":{"title":"Улыбка как солнце"}},{"id":"g08","title":"Mehr","date":"2024-09-28","place":"","text":"","fav":false,"who":[],"media":[{"id":"109.jpg","w":1202,"h":1600},{"id":"091.jpg","w":1202,"h":1600}],"ru":{"title":"Нежность"}},{"id":"g09","title":"Kichkina haydovchi","date":"2024-12-20","place":"","text":"","fav":false,"who":[],"media":[{"id":"123.jpg","w":1600,"h":1111},{"id":"132.jpg","w":1272,"h":1600},{"id":"141.jpg","w":1272,"h":1600}],"ru":{"title":"Маленький водитель"}},{"id":"g10","title":"Yangi yil arafasi","date":"2024-12-30","place":"","text":"","fav":true,"who":[],"media":[{"id":"148.jpg","w":1600,"h":1111},{"id":"153.jpg","w":1600,"h":1109}],"ru":{"title":"Накануне Нового года"}},{"id":"g11","title":"Shirin oqshom","date":"2025-01-30","place":"","text":"","fav":false,"who":[],"media":[{"id":"159.jpg","w":1271,"h":1600}],"ru":{"title":"Сладкий вечер"}},{"id":"g12","title":"Bahor bayrami","date":"2025-03-08","place":"","text":"","fav":true,"who":[],"media":[{"id":"193.jpg","w":1271,"h":1600},{"id":"168.jpg","w":1271,"h":1600},{"id":"192.jpg","w":1600,"h":1109}],"ru":{"title":"Весенний праздник"}},{"id":"g13","title":"Navro‘z, ko‘l bo‘yida","date":"2025-03-21","place":"","text":"","fav":true,"who":[],"media":[{"id":"204.jpg","w":1272,"h":1600},{"id":"199.jpg","w":1272,"h":1600},{"id":"202.jpg","w":1272,"h":1600}],"ru":{"title":"Навруз у озера"}},{"id":"g14","title":"Bayram dasturxoni","date":"2025-04-06","place":"","text":"","fav":false,"who":[],"media":[{"id":"212.jpg","w":1600,"h":1109},{"id":"209.jpg","w":1600,"h":1111}],"ru":{"title":"Праздничный стол"}},{"id":"g15","title":"Bir yosh!","date":"2025-04-09","place":"","text":"","fav":true,"who":[],"media":[{"id":"229.jpg","w":1600,"h":1111},{"id":"234.jpg","w":1600,"h":1111},{"id":"225.jpg","w":1600,"h":1111}],"ru":{"title":"Один годик!"}},{"id":"g16","title":"Bahor tongi","date":"2025-04-12","place":"","text":"","fav":false,"who":[],"media":[{"id":"241.jpg","w":1272,"h":1600}],"ru":{"title":"Весеннее утро"}},{"id":"g17","title":"Tog‘lar va shamol","date":"2025-05-09","place":"","text":"","fav":true,"who":["p-sevara"],"media":[{"id":"291.jpg","w":1272,"h":1600},{"id":"282.jpg","w":1600,"h":1109},{"id":"294.jpg","w":1272,"h":1600},{"id":"261.jpg","w":1272,"h":1600},{"id":"264.jpg","w":1272,"h":1600}],"ru":{"title":"Горы и ветер"}},{"id":"g18","title":"Kuz oqshomi","date":"2025-11-21","place":"","text":"","fav":false,"who":[],"media":[{"id":"299.jpg","w":1202,"h":1600}],"ru":{"title":"Осенний вечер"}},{"id":"g19","title":"Qish malikasi","date":"2026-01-04","place":"","text":"","fav":true,"who":[],"media":[{"id":"327.jpg","w":1202,"h":1600},{"id":"322.jpg","w":1202,"h":1600}],"ru":{"title":"Зимняя принцесса"}},{"id":"g20","title":"Oq masjid","date":"2026-05-02","place":"Imom Buxoriy majmuasi, Samarqand","text":"","fav":true,"who":[],"media":[{"id":"352.jpg","w":1600,"h":1202},{"id":"356.jpg","w":1202,"h":1600},{"id":"360.jpg","w":1202,"h":1600},{"id":"330.mp4","w":720,"h":1280,"video":1},{"id":"373.jpg","w":1600,"h":1200},{"id":"366.jpg","w":1202,"h":1600},{"id":"382.jpg","w":1200,"h":1600},{"id":"403.jpg","w":1200,"h":1600}],"ru":{"title":"Белая мечеть","place":"Комплекс Имама Бухари, Самарканд"}},{"id":"g21","title":"Rangli dengiz","date":"2026-08-08","place":"","text":"","fav":false,"who":[],"media":[{"id":"409.jpg","w":1202,"h":1600},{"id":"414.jpg","w":1202,"h":1600},{"id":"419.jpg","w":1202,"h":1600}],"ru":{"title":"Разноцветное море"}},{"id":"g22","title":"Atirgullar","date":"2026-09-26","place":"","text":"","fav":true,"who":["p-mariyam"],"media":[{"id":"443.jpg","w":1202,"h":1600},{"id":"436.jpg","w":1202,"h":1600},{"id":"439.jpg","w":1202,"h":1600}],"ru":{"title":"Розы"}},{"id":"g23","title":"Salom, jajji!","date":"2026-10-01","place":"","text":"","fav":true,"who":[],"media":[{"id":"450.jpg","w":1600,"h":1200},{"id":"449.jpg","w":1600,"h":1200}],"ru":{"title":"Привет, малыш!"}},{"id":"g24","title":"Eng yaxshi yordamchi","date":"2026-11-26","place":"","text":"","fav":true,"who":["p-asmo"],"media":[{"id":"453.jpg","w":1202,"h":1600},{"id":"451.jpg","w":1202,"h":1600},{"id":"456.jpg","w":1202,"h":1600}],"ru":{"title":"Лучший помощник"}}],"people":[{"id":"p-muhiddin","name":"Bobo","text":"Aziz bobojon! Yangi yil Sizga uzoq umr, mustahkam sog‘liq va ko‘ngil xotirjamligini olib kelsin. Duolaringiz doim bizga hamroh, Siz esa nabiralaringiz davrasida har kuni quvonib yuring.","born":"","died":"","parents":[],"partner":"p-nargiza","media":[{"id":"p-muhiddin.jpg","w":500,"h":500}],"ru":{"name":"Дедушка","text":"Дорогой дедушка! Пусть новый год принесёт вам долгих лет, крепкого здоровья и душевного покоя. Ваши молитвы всегда с нами, а вас пусть каждый день радуют внучки."}},{"id":"p-nargiza","name":"Buvi","text":"Mehribon buvijon! Yangi yilda Sizga sog‘liq, baraka va cheksiz quvonch tilaymiz. Mehringiz bizni har qanday sovuqda isitadi. Doim shunday nurli va tabassumli bo‘ling!","born":"","died":"","parents":[],"partner":"p-muhiddin","media":[{"id":"p-nargiza.jpg","w":500,"h":500}],"ru":{"name":"Бабушка","text":"Любимая бабушка! Желаем вам в новом году здоровья, благополучия и бесконечной радости. Ваша любовь согревает нас в любой мороз. Оставайтесь всегда такой же светлой и улыбчивой!"}},{"id":"p-baxriddin","name":"Bobo","text":"Hurmatli bobojon! Yangi yil xonadoningizga tinchlik, to‘kinlik va baraka olib kirsin. Sog‘lig‘ingiz mustahkam bo‘lsin, samimiy tabassumingiz hammamizga doim kayfiyat ulashsin.","born":"","died":"","parents":[],"partner":"p-feruza","media":[{"id":"p-baxriddin.jpg","w":500,"h":500}],"ru":{"name":"Дедушка","text":"Уважаемый дедушка! Пусть новый год принесёт в ваш дом мир, достаток и благополучие. Крепкого вам здоровья, и пусть ваша искренняя улыбка всегда поднимает всем нам настроение."}},{"id":"p-feruza","name":"Buvi","text":"Aziz buvijon! Sizga sihat-salomatlik, uzoq umr va qalb osoyishtaligini tilaymiz. Farzandlaringizning baxtini, nabiralaringizning kamolini ko‘rib, doim quvonib yuring.","born":"","died":"","parents":[],"partner":"p-baxriddin","media":[{"id":"p-feruza.jpg","w":500,"h":500}],"ru":{"name":"Бабушка","text":"Дорогая бабушка! Желаем вам здоровья, долгих лет и покоя в душе. Пусть вас всегда радуют счастье детей и успехи внучек."}},{"id":"p-me","name":"Dada","text":"Xonadonimiz tayanchi! Yangi 2027-yil Sizga mustahkam sog‘liq, xotirjam yurak va qo‘l urgan har bir ishingizda omad olib kelsin. Uyga qaytganingizda Sizni doim quvnoq kulgu va issiq choy kutib tursin.","born":"","died":"","parents":["p-muhiddin","p-nargiza"],"partner":"p-sevara","media":[{"id":"p-me.jpg","w":500,"h":500}],"ru":{"name":"Папа","text":"Опора нашего дома! Пусть 2027 год принесёт крепкое здоровье, спокойное сердце и удачу в каждом деле. И пусть дома вас всегда встречают весёлый смех и горячий чай."}},{"id":"p-sevara","name":"Oyi","text":"Uyimizning nuri! Yangi yil Sizga sog‘liq, quvonch va o‘zingiz uchun ham vaqt hadya etsin. Yuzingizdan tabassum arimasin, qalbingizdagi eng ezgu tilaklar birin-ketin ushalsin.","born":"","died":"","parents":["p-baxriddin","p-feruza"],"partner":"p-me","media":[{"id":"p-sevara.jpg","w":500,"h":500}],"ru":{"name":"Мама","text":"Свет нашего дома! Пусть новый год подарит вам здоровье, радость и время для себя. Пусть улыбка не сходит с лица, а самые добрые мечты сбываются одна за другой."}},{"id":"p-bobur","name":"Katta tog‘a","text":"Yangi yil senga yangi marralar va ishonchli do‘stlar olib kelsin! Katta orzu qilishdan qo‘rqma: bilim va mehnat bilan hammasiga erishasan. Jiyanlaring tog‘asi bilan faxrlanadi!","born":"","died":"","parents":["p-baxriddin","p-feruza"],"partner":"","media":[{"id":"p-bobur.jpg","w":500,"h":500}],"ru":{"name":"Старший дядя","text":"Пусть новый год принесёт тебе новые победы и верных друзей! Не бойся мечтать о большом: знания и труд приведут тебя к цели. Племянницы гордятся своим дядей!"}},{"id":"p-shohruz","name":"Kichik tog‘a","text":"Yangi yilda yurak to‘la quvonch, a’lo baholar va qiziqarli sarguzashtlar tilaymiz! Doim shunday quvnoq, jasur va mehribon bo‘l. Jiyanlaring sen bilan o‘ynashni juda yaxshi ko‘radi!","born":"","died":"","parents":["p-baxriddin","p-feruza"],"partner":"","media":[{"id":"p-shohruz.jpg","w":500,"h":500}],"ru":{"name":"Младший дядя","text":"Желаем тебе в новом году море радости, отличных оценок и интересных приключений! Оставайся таким же весёлым, смелым и добрым. Племянницы очень любят с тобой играть!"}},{"id":"p-mariyam","name":"Mariyam","text":"Shirin qizaloq Mariyam! Yangi yil senga ertakdek kunlar, chin do‘stlar va dunyo-dunyo kulgu olib kelsin. Atirgullardek ochilib o‘s, singlingga eng yaxshi opa bo‘l!","born":"","died":"","parents":["p-me","p-sevara"],"partner":"","media":[{"id":"p-mariyam.jpg","w":500,"h":500}],"ru":{"name":"Мариям","text":"Милая Мариям! Пусть новый год подарит тебе сказочные дни, настоящих друзей и целый мир смеха. Расцветай, как розы, и будь для сестрёнки самой лучшей старшей сестрой!"}},{"id":"p-asmo","name":"Asmo","text":"Jajji Asmo! Bu sening birinchi yangi yiling. Sog‘-salomat ulg‘ay, uyqung shirin, kunlaring quyoshli bo‘lsin. Sen bilan uyimiz yanada iliq bo‘ldi!","born":"","died":"","parents":["p-me","p-sevara"],"partner":"","media":[{"id":"p-asmo.jpg","w":500,"h":500}],"ru":{"name":"Асмо","text":"Крошка Асмо! Это твой первый Новый год. Расти здоровой, пусть сны будут сладкими, а дни солнечными. С тобой в нашем доме стало ещё теплее!"}}],"letters":[{"id":"l1","text":"Aziz oilam!\nYangi yil kechasi eng katta sovg‘a archa ostida emas, dasturxon atrofida. Kelgusi yil ham hammamiz sog‘-salomat, yonma-yon bo‘laylik. Suratlarimiz ko‘paysin, kulgumiz tinmasin!","from":"Hammamizga","open":"","ru":{"text":"Дорогая моя семья!\nВ новогоднюю ночь самый большой подарок не под ёлкой, а за столом. Пусть и в следующем году все мы будем здоровы и рядом. Пусть снимков станет больше, а смех не смолкает!","from":"Всем нам"}},{"id":"l2","text":"Azizam,\nmen uchun uy — Siz bor joy. Sabringiz, mehringiz va ikki shirin qizimiz uchun rahmat. Oldinda hali ko‘p yo‘llar, tog‘lar va tonglar bor. Hammasini birga ko‘ramiz.","from":"Umr yo‘ldoshingizdan","open":"","ru":{"text":"Любимая,\nдля меня дом там, где вы. Спасибо за терпение, за любовь и за двух наших чудесных дочек. Впереди ещё много дорог, гор и рассветов. Мы увидим их вместе.","from":"От мужа"}},{"id":"l3","text":"Mariyam, qizim!\nBu maktubni katta bo‘lganingda o‘qi. O‘zingdan katta guldastani quchoqlab turganing hamon ko‘z oldimda. Hayoting ham shunday gullarga to‘lsin. Nima bo‘lsa ham bil: dadang doim sening tarafingda.","from":"Dadangdan","open":"","ru":{"text":"Мариям, доченька!\nПрочитай это письмо, когда вырастешь. Я до сих пор вижу, как ты обнимаешь букет больше тебя самой. Пусть и жизнь твоя будет полна цветов. И что бы ни случилось, знай: папа всегда на твоей стороне.","from":"От папы"}},{"id":"l4","text":"Asmo, jajjiginam!\nSen kelding-u, dunyomiz yanada kengaydi. Qo‘limda jimgina atrofga qarab o‘tirganlaringni hech qachon unutmayman. Qo‘rqmay kashf et, ko‘p so‘ra, erkin orzu qil. Biz doim yoningdamiz.","from":"Dadangdan","open":"","ru":{"text":"Асмо, моя крошка!\nТы пришла, и наш мир стал ещё больше. Никогда не забуду, как ты тихо разглядывала всё вокруг у меня на руках. Открывай мир без страха, задавай вопросы, мечтай свободно. Мы всегда рядом.","from":"От папы"}},{"id":"l5","text":"Dadajon, onajon!\nBugun men ham otaman va mehringiz qadrini yanada chuqurroq tushunaman. Bergan tarbiyangiz va duolaringiz uchun rahmat. Yana ko‘p yillar qo‘lingizni o‘pib, yangi yilni birga kutib olaylik.","from":"O‘g‘lingizdan","open":"","ru":{"text":"Папа, мама!\nТеперь я и сам отец и ещё глубже понимаю цену вашей любви. Спасибо за воспитание и за ваши молитвы. Пусть мы ещё много лет встречаем Новый год вместе с вами.","from":"От сына"}},{"id":"l6","text":"Qadrli qaynotam va qaynonam!\nShunday ajoyib qizni tarbiyalab, menga ishonganingiz uchun rahmat. Xonadoningizdan fayz va baraka arimasin. O‘g‘illaringizning yutuqlarini ham birga nishonlaylik!","from":"Kuyovingizdan","open":"","ru":{"text":"Дорогие тесть и тёща!\nСпасибо, что воспитали такую замечательную дочь и доверились мне. Пусть ваш дом всегда будет полон тепла и достатка. И пусть успехи ваших сыновей мы тоже отмечаем вместе!","from":"От зятя"}}]}</script>
+<script id="app">{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Исходник страницы запоминается до любых изменений: из него сайт собирает свою новую версию при сохранении */
+const SRC={css:$('#css').textContent,body:$('#root').outerHTML,app:$('#app').textContent,search:$('meta[name="claude:search"]').content};
+let D=JSON.parse($('#data').textContent);
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const build=d=>'<!DOCTYPE html>\n<html lang="uz">\n<head>\n<meta charset="utf-8">\n<title>'+esc(d.meta.nameUz||d.meta.name)+'</title>\n<link rel="artifact-thumbnail" href="thumb.jpg">\n<meta name="description" content="Oilamizning eng iliq lahzalari, shajarasi va maktublari. Самые тёплые моменты нашей семьи.">\n<meta property="og:type" content="website">\n<meta property="og:title" content="'+esc(d.meta.nameUz||d.meta.name)+'">\n<meta property="og:description" content="Oilamizning eng iliq lahzalari, shajarasi va maktublari. Самые тёплые моменты нашей семьи.">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="claude:search" content="'+esc(SRC.search)+'">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Bodoni+Moda:opsz,wght@11..96,500;11..96,600&family=Golos+Text:wght@400;500;600&display=swap">\n<style id="css">'+SRC.css+'</style>\n</head>\n<body>\n'+SRC.body+'\n<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"><\/script>\n<script type="application/json" id="data">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script>\n<script id="app">'+SRC.app+'<\/script>\n</body>\n</html>';
+
+/* ---------- языки: ключ — русская строка, значение — узбекская ---------- */
+const UZ={
+'Разделы':'Bo‘limlar','Моменты':'Lahzalar','Древо':'Shajara','Письма':'Maktublar','Музыка':'Musiqa','Добавить момент':'Lahza qo‘shish','Смотреть фильм':'Filmni ko‘rish','Добавить фото':'Surat qo‘shish','Язык':'Til',
+'До Нового года':'Yangi yilgacha','С Новым годом!':'Yangi yilingiz muborak!','Показать':'Ko‘rsatish','Имена и письма здесь пока для примера.':'Bu yerdagi ismlar va maktublar hozircha namuna uchun.','Убрать все примеры':'Barcha namunalarni olib tashlash',
+'Семейное древо':'Oila shajarasi','Нажмите на человека, чтобы узнать о нём больше и увидеть его моменты. Под курсором загорается весь его род.':'Inson haqida ko‘proq bilish va uning lahzalarini ko‘rish uchun ustiga bosing. Kursor ostida uning butun avlodi yorishadi.','Добавить человека':'Inson qo‘shish',
+'Слова, которые хочется сберечь: для детей, друг для друга и для себя через много лет.':'Asrab qo‘ygimiz kelgan so‘zlar: farzandlarimizga, bir-birimizga va yillar o‘tib o‘zimizga.','Написать письмо':'Maktub yozish','Мы вместе уже':'Biz birgamiz','Настройки сайта':'Sayt sozlamalari','Вернуться к ёлке':'Archaga qaytish',
+'Закрыть':'Yopish','Изменить':'O‘zgartirish','Назад':'Orqaga','Вперёд':'Oldinga','Фильм':'Film','Пауза':'To‘xtatib turish',
+'Все':'Hammasi','Снимок':'Surat',' фото':' ta surat','Без названия':'Nomsiz','Здесь появятся ваши снимки':'Suratlaringiz shu yerda paydo bo‘ladi','Здесь пока нет снимков':'Bu yerda hozircha surat yo‘q','Добавить первый момент':'Birinchi lahzani qo‘shish','Откроется ':'Ochiladigan kun: ','Здесь будут письма.':'Maktublar shu yerda bo‘ladi.',
+'день':'kun','дня':'kun','дней':'kun','час':'soat','часа':'soat','часов':'soat','минута':'daqiqa','минуты':'daqiqa','минут':'daqiqa','секунда':'soniya','секунды':'soniya','секунд':'soniya',
+'Указать день, когда всё началось':'Hammasi boshlangan kunni kiriting','Древо начинается с одного человека':'Shajara bir insondan boshlanadi','Добавить первого':'Birinchi insonni qo‘shish','Примеры убраны':'Namunalar olib tashlandi',
+'Дата рождения: ':'Tug‘ilgan sana: ','Дата смерти: ':'Vafot etgan sana: ','Родители:':'Ota-onasi:','Вместе с:':'Turmush o‘rtog‘i:','Дети:':'Farzandlari:','Показать моменты (':'Lahzalarini ko‘rsatish (','Добавить родителя':'Ota yoki ona qo‘shish','Добавить пару':'Turmush o‘rtog‘ini qo‘shish','Добавить ребёнка':'Farzand qo‘shish',
+'Новый момент':'Yangi lahza','Изменить момент':'Lahzani o‘zgartirish','Новый человек':'Yangi inson','Изменить человека':'Ma’lumotni o‘zgartirish','Новое письмо':'Yangi maktub','Изменить письмо':'Maktubni o‘zgartirish',
+'Выберите фото и видео или перетащите их сюда':'Surat va videolarni tanlang yoki shu yerga tashlang','Выберите портрет':'Portret tanlang','Можно сразу несколько. Видео: MP4 или WebM до 32 МБ':'Birdaniga bir nechtasini tanlash mumkin. Video: MP4 yoki WebM, 32 MB gacha','Лучше всего, когда лицо в центре':'Yuz markazda bo‘lgani ma’qul',
+'Название':'Nomi','Когда это было':'Qachon bo‘lgan','Например 15.07.2019, 07.2019 или просто 2019':'Masalan 15.07.2019, 07.2019 yoki shunchaki 2019','Где':'Qayerda','История':'Hikoyasi','Кто на снимке':'Suratda kimlar bor','Показать на ёлке':'Archada ko‘rsatish',
+'Родитель для: ':'Kimning ota yoki onasi: ','Имя':'Ismi','Дата рождения':'Tug‘ilgan sanasi','Можно только год':'Faqat yilini yozsa ham bo‘ladi','Дата смерти':'Vafot etgan sanasi','Оставьте пустым, если человек с вами':'Inson hayot bo‘lsa, bo‘sh qoldiring','Родители, не больше двух':'Ota-onasi, ko‘pi bilan ikki kishi','Пара':'Turmush o‘rtog‘i','Не указана':'Ko‘rsatilmagan','О человеке':'Inson haqida',
+'Письмо':'Maktub','От кого':'Kimdan','Открыть в день':'Ochiladigan kun','Необязательно, например 01.01.2035. До этого дня на письме будет только дата. Это сюрприз, а не защита: редакторы могут прочитать письмо раньше':'Shart emas, masalan 01.01.2035. O‘sha kungacha maktubda faqat sana ko‘rinadi. Bu himoya emas, syurpriz: muharrirlar maktubni oldinroq o‘qishi mumkin',
+'Название на русском':'Ruscha nomi','Название на узбекском':'O‘zbekcha nomi','Например имя вашей семьи':'Masalan, oilangiz nomi','Строка под названием на русском':'Nom ostidagi ruscha matn','Строка под названием на узбекском':'Nom ostidagi o‘zbekcha matn','Мы вместе с':'Biz birga bo‘lgan kun','От этого дня пойдёт счётчик, например 12.06.2015':'Hisoblagich shu kundan boshlanadi, masalan 12.06.2015',
+'Сохранить':'Saqlash','Удалить':'O‘chirish','Удалено':'O‘chirildi','Точно удалить':'Ha, o‘chirilsin','Запись исчезнет с сайта, но останется в прошлых версиях страницы.':'Yozuv saytdan yo‘qoladi, lekin sahifaning oldingi versiyalarida qoladi.',
+'Видео «':'Video «','» больше 32 МБ':'» 32 MB dan katta','» не читается':'» ochilmayapti','Не получилось открыть «':'Fayl ochilmadi: «','». Снимки HEIC с айфона сначала сохраните как JPEG':'». iPhone’dagi HEIC suratlarni avval JPEG qilib saqlang','Убрать файл':'Faylni olib tashlash',
+'Дату напишите так: 15.07.2019, 07.2019 или 2019':'Sanani shunday yozing: 15.07.2019, 07.2019 yoki 2019','Добавьте хотя бы одно фото или видео':'Kamida bitta surat yoki video qo‘shing','Напишите имя':'Ismini yozing','Выберите не больше двух родителей':'Ko‘pi bilan ikki kishini tanlang','Один человек не может быть и родителем, и парой':'Bir inson ham ota-ona, ham turmush o‘rtog‘i bo‘la olmaydi','Напишите хотя бы пару слов':'Bir-ikki so‘z bo‘lsa ham yozing','Для письма нужен полный день, например 01.01.2035':'Maktub uchun to‘liq sana kerak, masalan 01.01.2035',
+'Загружаю ':'Yuklanmoqda: ',' из ':' / ','Сохраняю':'Saqlanmoqda','Сохранено':'Saqlandi','Файл не загрузился: ':'Fayl yuklanmadi: ','проверьте интернет':'internetni tekshiring','. Нажмите «Сохранить» ещё раз.':'. «Saqlash» tugmasini yana bosing.','Сохраняю…':'Saqlanmoqda…',
+'У вас доступ только для просмотра. Попросите владельца сделать вас редактором.':'Sizda faqat ko‘rish huquqi bor. Sayt egasidan sizni muharrir qilishini so‘rang.','Слишком часто. Подождите минуту и сохраните ещё раз.':'Juda tez-tez saqlayapsiz. Bir daqiqa kutib, qayta saqlang.','Не сохранилось. Проверьте интернет и попробуйте ещё раз.':'Saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring.','Пока вы писали, альбом изменил кто-то ещё. Ваша правка цела.':'Siz yozayotganda albomni boshqa kishi o‘zgartirdi. Sizning yozganingiz saqlanib turibdi.','Сохранить её':'Uni saqlash',
+/* примеры */
+'Полночь':'Yarim tun','Дом в горах':'Tog‘dagi uy','Тихий ужин':'Sokin oqshom','Первый снег':'Birinchi qor','Последний вечер у моря':'Dengiz bo‘yidagi so‘nggi oqshom','Северное сияние':'Shimol yog‘dusi','Бенгальские огни':'Bengal chiroqlari','Огни большого города':'Katta shahar chiroqlari','Нажмите на карандаш, чтобы заменить картину своим снимком и рассказать историю этого дня.':'Rasm o‘rniga o‘z suratingizni qo‘yish va shu kun hikoyasini yozish uchun qalamchani bosing.',
+'Дедушка':'Bobo','Бабушка':'Buvi','Папа':'Ota','Мама':'Ona','Дядя':'Amaki','Старший':'Katta farzand','Младший':'Kichik farzand','Пусть в этом доме всегда будет шумно за столом.':'Bu xonadon dasturxoni atrofi doim gavjum bo‘lsin.','Когда ты вырастешь, перечитай это и вспомни, как мы смеялись в тот вечер.':'Ulg‘ayganingda buni qayta o‘qi va o‘sha oqshom qanday kulganimizni esla.','Пример письма':'Maktub namunasi','Пример письма в будущее':'Kelajakka maktub namunasi'};
+const RU=Object.fromEntries(Object.entries(UZ).map(([a,b])=>[b,a]));
+let lang='uz';try{lang=localStorage.getItem('lang')==='ru'?'ru':'uz'}catch{}
+const T=s=>lang==='uz'?UZ[s]??s:s,nm=()=>lang==='uz'&&D.meta.nameUz||D.meta.name,tg=()=>(lang==='uz'?D.meta.tagUz||D.meta.tag:D.meta.tag)||'';
+const STAT=[];{const w=document.createTreeWalker($('#root'),NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(UZ[k])STAT.push(v=>n.data=n.data.replace(/\S[\s\S]*\S|\S/,()=>v(k)))}$$('#root [aria-label],#root [title]').forEach(e=>['aria-label','title'].forEach(a=>{const k=e.getAttribute(a);if(UZ[k])STAT.push(v=>e.setAttribute(a,v(k)))}))}
+function speak(){document.documentElement.lang=lang;STAT.forEach(f=>f(T));for(const k of['moments','people','letters'])for(const x of D[k])if(x.demo)for(const f of['title','name','text','from'])if(x[f])x[f]=T(RU[x[f]]||x[f]);$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang))}
+/* ---------- картины-примеры: рисуются на холсте ---------- */
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const paint=(w,h,seed,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),R=rng(seed);
+  const lin=(a,y0=0,y1=h)=>{const g=x.createLinearGradient(0,y0,0,y1);a.forEach((k,i)=>g.addColorStop(i/(a.length-1),k));return g};
+  const glow=(X,Y,r,c1,al=1)=>{const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'rgba('+c1+','+al+')');g.addColorStop(.35,'rgba('+c1+','+al*.32+')');g.addColorStop(1,'rgba('+c1+',0)');x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)};
+  const fill=c=>{x.fillStyle=c;x.fillRect(0,0,w,h)},add=v=>x.globalCompositeOperation=v?'lighter':'source-over';
+  const stars=(n,y)=>{for(let i=0;i<n;i++){x.fillStyle='rgba(255,246,228,'+(.15+R()*.75)+')';const s=R()*1.5+.4;x.fillRect(R()*w,R()*y,s,s)}};
+  const ridge=(y,a,c,o=7,sh)=>{const p=Array.from({length:o},()=>R()*6.3),pt=[];x.beginPath();x.moveTo(0,h);for(let X=0;X<=w;X+=3){let v=0,f=1.7/w*6.3,m=1;for(let i=0;i<o;i++){v+=(1-Math.abs(Math.sin(X*f*.5+p[i])))*m;f*=1.93;m*=.5}const Y=y-v*a+a;pt.push([X,Y]);x.lineTo(X,Y)}x.lineTo(w,h);x.fillStyle=c;x.fill();if(sh){for(let i=2;i<pt.length;i++){const[X,Y]=pt[i],d=pt[i][1]-pt[i-2][1];for(let k=0;k<3;k++){const l=a*(.12+R()*.75),s=d>0?.75:.35,g=x.createLinearGradient(0,Y,0,Y+l);g.addColorStop(0,d>0?sh:'rgba(8,18,34,.3)');g.addColorStop(1,'rgba(20,30,50,0)');x.strokeStyle=g;x.lineWidth=1+R()*1.6;x.beginPath();x.moveTo(X,Y+1);x.lineTo(X+l*s*.5+R()*6,Y+l*.5);x.lineTo(X+l*s*.8,Y+l);x.stroke()}}}return pt};
+  const fir=(X,Y,H,c,snow)=>{for(let k=0;k<H*1.6;k++){const t=k/(H*1.6),W=H*.24*t*(.55+.45*((t*9)%1))+1,yy=Y-H+t*H;x.strokeStyle=snow&&R()<.42?snow:c;x.lineWidth=1.3;x.beginPath();x.moveTo(X,yy);x.lineTo(X+(R()<.5?-1:1)*W*(.6+R()*.4),yy+H*.045);x.stroke()}};
+  f({x,w,h,R,lin,glow,fill,add,stars,ridge,fir});
+  const v=x.createRadialGradient(w/2,h/2,h*.35,w/2,h/2,w*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=v;x.fillRect(0,0,w,h);
+  return c.toDataURL('image/jpeg',.9)};
+const ART={
+fire:()=>paint(1400,700,7,({x,w,h,R,lin,glow,fill,add})=>{fill(lin(['#0a0713','#2a0d22','#5a1a24','#2a1014']));const H=h*.74;
+  const B=[[.24,.27,170,'255,205,120'],[.52,.2,215,'255,236,200'],[.78,.31,165,'255,92,104'],[.4,.42,95,'120,220,190'],[.66,.46,85,'255,205,120'],[.09,.42,80,'255,92,104'],[.93,.17,80,'255,236,200']];
+  const go=()=>{for(const[a,b,r,c]of B){const X=a*w,Y=b*h;glow(X,Y,r*1.7,c,.32);for(let i=0;i<150;i++){const n=R()*6.283,l=r*(.55+R()*.5),ex=X+Math.cos(n)*l,ey=Y+Math.sin(n)*l+l*.16,g=x.createLinearGradient(X,Y,ex,ey);g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.35,'rgba('+c+',.35)');g.addColorStop(1,'rgba(255,250,235,.95)');x.strokeStyle=g;x.lineWidth=1.3;x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+Math.cos(n)*l*.6,Y+Math.sin(n)*l*.6,ex,ey);x.stroke();x.fillStyle='rgba(255,250,235,.9)';x.fillRect(ex-1,ey-1,2.4,2.4)}}};
+  add(1);go();add(0);for(let X=0;X<w;){const W=18+R()*46,T=30+R()*R()*150;x.fillStyle='#090508';x.fillRect(X,H-T,W+1,T);for(let i=0;i<W*T/170;i++){x.fillStyle='rgba(255,'+(180+R()*50|0)+',110,'+R()*.9+')';x.fillRect(X+3+R()*(W-7),H-T+4+R()*(T-8),2.4,3.2)}X+=W}
+  x.save();x.translate(0,2*H);x.scale(1,-1);x.drawImage(x.canvas,0,0,w,H,0,0,w,H);x.restore();x.fillStyle=lin(['rgba(10,5,10,.35)','rgba(6,3,6,.9)'],H,h);x.fillRect(0,H,w,h);for(let i=0;i<500;i++){x.fillStyle='rgba(255,220,170,'+R()*.16+')';x.fillRect(R()*w,H+R()*(h-H),20+R()*70,1)}}),
+alps:()=>paint(1080,720,21,({x,w,h,lin,glow,fill,stars,ridge,fir,R})=>{fill(lin(['#071428','#1d3a5c','#6f7f9c','#e2b7a0','#f0c9a4']));stars(260,h*.4);ridge(h*.42,150,'#5f7291',7,'rgba(255,232,216,.34)');x.fillStyle='rgba(214,190,190,.16)';x.fillRect(0,0,w,h);ridge(h*.58,130,'#2f4462',7,'rgba(220,230,246,.26)');ridge(h*.84,60,'#c9d3e4',3);for(let i=0;i<70;i++)fir(R()*w,h*.86+R()*30,50+R()*70,'#0b1a26','#cfd9e8');x.fillStyle=lin(['#dbe3ef','#7f93b4'],h*.86,h);x.beginPath();x.moveTo(0,h*.9);x.quadraticCurveTo(w*.5,h*.8,w,h*.92);x.lineTo(w,h);x.lineTo(0,h);x.fill();const X=w*.62,Y=h*.86;glow(X+28,Y-18,190,'255,184,92',.75);x.fillStyle='#1d120d';x.fillRect(X,Y-34,64,36);x.fillStyle='#eef2f8';x.beginPath();x.moveTo(X-12,Y-32);x.lineTo(X+32,Y-68);x.lineTo(X+76,Y-32);x.fill();x.fillStyle='#ffd58a';x.fillRect(X+9,Y-24,15,15);x.fillRect(X+40,Y-24,15,15)}),
+bokeh:()=>paint(1080,720,5,({x,w,h,R,fill,lin,add,fir})=>{fill(lin(['#1c0508','#3d0a12','#160507']));add(1);const C=['255,190,95','255,226,170','235,50,60','255,150,60','70,190,140'];for(let i=0;i<150;i++){const X=R()*w,Y=R()*h,r=10+R()*R()*80,c=C[R()*5|0],a=.06+R()*.3;const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'rgba('+c+','+a*.7+')');g.addColorStop(.86,'rgba('+c+','+a+')');g.addColorStop(1,'rgba('+c+',0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}}),
+candle:()=>paint(800,1000,9,({x,w,h,R,fill,lin,glow,add})=>{fill(lin(['#120606','#2b0d08','#0c0403']));[[.3,.55,64],[.52,.4,74],[.74,.62,60]].forEach(([a,b,W])=>{const X=a*w,Y=b*h;add(1);glow(X,Y-40,430,'255,140,50',.5);add(0);const g=x.createLinearGradient(X-W,0,X+W,0);g.addColorStop(0,'#5e3a20');g.addColorStop(.45,'#ffe6bd');g.addColorStop(1,'#6e4526');x.fillStyle=g;x.fillRect(X-W,Y,2*W,h);x.fillStyle=lin(['rgba(255,190,100,.85)','rgba(40,10,4,.1)','rgba(20,6,3,.82)'],Y,h);x.fillRect(X-W,Y,2*W,h);x.fillStyle='#ffdd9c';x.beginPath();x.ellipse(X,Y,W,W*.2,0,0,7);x.fill();x.strokeStyle='#2a1208';x.lineWidth=4;x.beginPath();x.moveTo(X,Y);x.lineTo(X+2,Y-22);x.stroke();const f=(s,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(X,Y-112*s-12);x.bezierCurveTo(X+30*s,Y-58*s-12,X+22*s,Y-10,X,Y-10);x.bezierCurveTo(X-22*s,Y-10,X-30*s,Y-58*s-12,X,Y-112*s-12);x.fill()};add(1);glow(X,Y-55,110,'255,200,110',.95);f(1,'rgba(255,160,60,.75)');f(.72,'rgba(255,235,170,.95)');add(0)});add(1);for(let i=0;i<60;i++)glow(R()*w,R()*h*.5,3+R()*22,'255,170,80',R()*.5)}),
+forest:()=>paint(800,1000,14,({x,w,h,R,fill,lin,glow,stars,fir})=>{fill(lin(['#050d1a','#12304a','#5c839b','#b9ccd3']));stars(300,h*.5);glow(w*.68,h*.2,330,'226,238,248',.6);x.fillStyle='#fdfbf2';x.beginPath();x.arc(w*.68,h*.2,38,0,7);x.fill();[['#6c8c9e',.66,190,34],['#38586c',.76,270,26],['#17303f',.88,390,17],['#07161f',1.02,560,9]].forEach(([c,y,H,n],k)=>{for(let i=0;i<n;i++)fir(R()*w,h*y+R()*30,H*(.6+R()*.5),c,['#a9bfcb','#a9c0cc','#c0d2dc','#dbe8ee'][k]);x.fillStyle=lin(['rgba(190,212,222,0)','rgba(190,212,222,'+(.34-k*.09)+')'],h*(y-.2),h*y);x.fillRect(0,h*(y-.2),w,h)});for(let i=0;i<420;i++){x.fillStyle='rgba(255,255,255,'+R()*.9+')';x.beginPath();x.arc(R()*w,R()*h,R()*2.6,0,7);x.fill()}}),
+sea:()=>paint(1080,720,33,({x,w,h,R,fill,lin,glow,add,ridge})=>{fill(lin(['#1a1030','#6a2440','#d95c3c','#ffb560']));const H=h*.58,X=w*.56;add(1);glow(X,H-20,480,'255,190,100',.85);add(0);x.fillStyle='#fff2cf';x.beginPath();x.arc(X,H-14,40,0,7);x.fill();for(let i=0;i<46;i++){x.fillStyle='rgba(255,170,130,'+R()*.13+')';x.beginPath();x.ellipse(R()*w,R()*H*.85,80+R()*230,3+R()*10,0,0,7);x.fill()}x.fillStyle=lin(['#b34a3c','#3c1730','#0e0815'],H,h);x.fillRect(0,H,w,h);add(1);for(let i=0;i<1700;i++){const t=R(),y=H+t*t*(h-H),s=16+(y-H)*.62;x.fillStyle='rgba(255,206,130,'+(.14+R()*.6)*(1-t*.4)+')';x.fillRect(X+(R()+R()+R()-1.5)*s*1.7,y,3+t*26*R(),1+t*1.7)}add(0);const px=w*.27,py=h*.93;x.fillStyle='#08040a';x.beginPath();x.moveTo(0,h*.95);x.quadraticCurveTo(w*.35,h*.89,w*.75,h);x.lineTo(0,h);x.fill();[[0,1],[42,.95],[74,.55]].forEach(([d,s])=>{x.beginPath();x.arc(px+d,py-104*s,10*Math.sqrt(s),0,7);x.fill();x.beginPath();x.moveTo(px+d-15*s,py-88*s);x.quadraticCurveTo(px+d,py-98*s,px+d+15*s,py-88*s);x.lineTo(px+d+11*s,py);x.lineTo(px+d-11*s,py);x.fill()})}),
+aurora:()=>paint(1080,720,40,({x,w,h,R,fill,lin,stars,add,ridge})=>{fill(lin(['#030a18','#08222e','#0f3b3c']));stars(500,h*.7);add(1);for(let b=0;b<3;b++){const p=R()*6;for(let X=0;X<w;X+=2){const Y=h*(.34+b*.09)+Math.sin(X*.005+p)*70+Math.sin(X*.013+p*2)*26,H=170+Math.sin(X*.03+p)*55+R()*46,g=x.createLinearGradient(0,Y-H,0,Y+22);g.addColorStop(0,'rgba(190,60,110,0)');g.addColorStop(.45,'rgba(70,190,150,.1)');g.addColorStop(.92,'rgba(130,255,190,'+(.26+R()*.1)+')');g.addColorStop(1,'rgba(130,255,190,0)');x.fillStyle=g;x.fillRect(X,Y-H,2.5,H+22)}}add(0);const H=h*.76;ridge(H-6,64,'#04121a',7,'rgba(160,230,210,.2)');x.save();x.translate(0,2*H);x.scale(1,-1);x.drawImage(x.canvas,0,h*.2,w,H-h*.2,0,H-(h-H),w,h-H);x.restore();x.fillStyle='rgba(3,14,20,.4)';x.fillRect(0,H,w,h)}),
+spark:()=>paint(1080,720,52,({x,w,h,R,fill,lin,glow,add})=>{fill(lin(['#0d0709','#1d0d0a','#080404']));add(1);const X=w*.46,Y=h*.44;for(let i=0;i<40;i++)glow(R()*w,R()*h,20+R()*60,'255,140,50',R()*.16);glow(X,Y,430,'255,160,70',.7);for(let i=0;i<520;i++){const a=R()*6.283,l=40+R()*R()*330,s=R()*.35,ex=X+Math.cos(a)*l,ey=Y+Math.sin(a)*l+l*l*.0005;x.strokeStyle='rgba(255,'+(190+R()*60|0)+',130,'+(.3+R()*.6)+')';x.lineWidth=.7+R()*1.5;x.beginPath();x.moveTo(X+Math.cos(a)*l*s,Y+Math.sin(a)*l*s);x.lineTo(ex,ey);x.stroke();if(R()<.3)for(let k=0;k<5;k++){const b=R()*6.283,q=5+R()*20;x.beginPath();x.moveTo(ex,ey);x.lineTo(ex+Math.cos(b)*q,ey+Math.sin(b)*q);x.stroke()}}glow(X,Y,90,'255,250,230',1);add(0);x.strokeStyle='#5a3a22';x.lineWidth=4;x.beginPath();x.moveTo(X+4,Y+10);x.lineTo(X+70,h);x.stroke()})};
+const L10=(m,k)=>lang==='ru'&&m.ru?.[k]||m[k];
+const URLs={},src=m=>m.art?(URLs[m.art]??=(ART[m.art]||ART.bokeh)()):URLs[m.id]||'media/'+encodeURIComponent(m.id);
+const med=(m,alt,full)=>m.video?'<video src="'+esc(src(m))+'" muted loop playsinline '+(full?'controls autoplay':'preload="metadata"')+'></video>':'<img src="'+esc(src(m))+'" alt="'+esc(alt)+'" '+(full?'':'loading="lazy" ')+'draggable="false">';
+
+/* ---------- отрисовка ---------- */
+const MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],GEN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MUZ='Yanvar,Fevral,Mart,Aprel,May,Iyun,Iyul,Avgust,Sentabr,Oktabr,Noyabr,Dekabr'.split(',');
+const fd=s=>{const[y,m,d]=(s||'').split('-').map(Number);if(lang==='uz')return!y?'':!m?y+'-yil':!d?MUZ[m-1]+', '+y:y+'-yil '+d+'-'+MUZ[m-1].toLowerCase();return!y?'':!m?y+T(' год'):!d?MON[m-1][0].toUpperCase()+MON[m-1].slice(1)+' '+y:d+' '+GEN[m-1]+' '+y};
+const now=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let edit=false,F='all';
+const sorted=()=>[...D.moments].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+const shown=()=>sorted().filter(m=>F==='all'||(F[0]==='y'?(m.date||'').slice(0,4)===F.slice(1):(m.who||[]).includes(F.slice(1))));
+const ratio=m=>Math.min(2.1,Math.max(.62,(m.w||4)/(m.h||3)));
+function wall(){
+  const ys=[...new Set(D.moments.map(m=>(m.date||'').slice(0,4)).filter(Boolean))].sort().reverse(),pp=F[0]==='p'&&D.people.find(p=>'p'+p.id===F);
+  $('#chips').innerHTML=[['all',T('Все')],...(pp?[[F,pp.name]]:[]),...ys.map(y=>['y'+y,y])].map(([k,t])=>'<button data-f="'+esc(k)+'" aria-pressed="'+(k===F)+'">'+esc(t)+'</button>').join('');
+  const l=shown();
+  $('#wall').innerHTML=l.map((m,i)=>{const r=ratio(m.media[0]||{});return'<button class="card'+(!i&&r>1.3?' big':'')+'" data-m="'+esc(m.id)+'" style="--r:'+r+'"><span class="shot">'+(m.media[0]?med(m.media[0],L10(m,'title')||T('Снимок')):'')+(m.media.length>1?'<i>'+m.media.length+T(' фото')+'</i>':'')+'</span><span class="tx"><strong>'+esc(L10(m,'title')||T('Без названия'))+'</strong><small>'+esc([fd(m.date),L10(m,'place')].filter(Boolean).join(', '))+'</small></span></button>'}).join('')||'<div class="none"><span>'+(F==='all'?T('Здесь появятся ваши снимки'):T('Здесь пока нет снимков'))+'</span>'+(edit?'<button class="btn" data-new="moment">'+T('Добавить первый момент')+'</button>':'')+'</div>';
+}
+const SEAL='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sl" cx=".35" cy=".3"><stop stop-color="#f04a60"/><stop offset=".5" stop-color="#b50f2a"/><stop offset="1" stop-color="#5e0513"/></radialGradient></defs><path fill="url(#sl)" d="M50 4q12-3 18 6 14 0 16 13 12 8 7 21 6 12-4 21 0 14-13 17-7 12-20 9-12 7-22-2-14 1-18-12-12-7-8-20-6-13 5-22 1-13 14-17 8-13 25-14z"/><circle cx="50" cy="50" r="29" fill="none" stroke="#6d0818" stroke-width="2.5"/><path fill="#7a0a1c" d="M50 26l5 17 17-5-12 12 12 12-17-5-5 17-5-17-17 5 12-12-12-12 17 5z"/></svg>';
+function render(){
+  speak();document.title=$('#foot').textContent=$('#logo').textContent=nm();$('#tag').textContent=tg();
+  const h=$('#name');h.textContent=nm();h.style.setProperty('--n',Math.max(7,nm().length));
+  $('#demo').hidden=!['moments','people','letters'].some(k=>D[k].some(x=>x.demo));
+  $$('[data-ed]').forEach(e=>e.hidden=!edit);
+  $('#film').hidden=!D.moments.some(m=>m.media.length);
+  wall();tree();orbit();
+  $('#fl').innerHTML=D.letters.map(l=>{const lock=l.open&&l.open>now(),t=edit?'button':'div';return'<'+t+' class="lan'+(lock?' lock':'')+'" data-l="'+esc(l.id)+'">'+(lock?SEAL:'')+'<p>'+(lock?T('Откроется ')+esc(fd(l.open)):esc(L10(l,'text')))+'</p>'+(L10(l,'from')?'<small>'+esc(L10(l,'from'))+'</small>':'')+'</'+t+'>'}).join('')||'<p>'+T('Здесь будут письма.')+'</p>';
+  $('#time').firstChild.hidden=!D.meta.since&&!edit;$('#clock').textContent='';clock();
+}
+const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+function dial(c,t){
+  const v=[[t/86400|0,T('день'),T('дня'),T('дней')],[t/3600%24|0,T('час'),T('часа'),T('часов')],[t/60%60|0,T('минута'),T('минуты'),T('минут')],[t%60|0,T('секунда'),T('секунды'),T('секунд')]];
+  if(c.children.length!==4)c.innerHTML=v.map(()=>'<div><b></b><span></span></div>').join('');
+  v.forEach((x,i)=>{const e=c.children[i];e.firstChild.textContent=i?String(x[0]).padStart(2,'0'):x[0].toLocaleString('ru');e.lastChild.textContent=pl(x[0],x[1],x[2],x[3])});
+}
+let party=null;
+const newYear=()=>{const d=new Date,p=d.getMonth()===0&&d.getDate()<=14;return{p,y:p?d.getFullYear():d.getFullYear()+1}};
+function clock(){
+  const n=newYear();if(party!==null&&n.p&&!party)for(let i=0;i<14;i++)setTimeout(()=>boom(),i*900);
+  if(party!==n.p){party=n.p;$('#ny').hidden=n.p;setYear(n.y)}
+  const ch=n.p?T('С Новым годом!'):T('До Нового года');if($('#ch').textContent!==ch)$('#ch').textContent=ch;
+  if(!n.p)dial($('#ny'),Math.max(0,(new Date(n.y,0,1)-Date.now())/1e3|0));
+  const s=D.meta.since,c=$('#clock');
+  if(!s){if(edit&&!c.firstChild)c.innerHTML='<button class="btn" data-new="meta">'+T('Указать день, когда всё началось')+'</button>';return}
+  const[y,m,d]=s.split('-').map(Number);dial(c,Math.max(0,(Date.now()-new Date(y,(m||1)-1,d||1))/1e3|0));
+}
+
+/* ---------- семейное древо ---------- */
+const byId=i=>D.people.find(p=>p.id===i),parentsOf=p=>(p.parents||[]).map(byId).filter(Boolean),kidsOf=p=>D.people.filter(q=>(q.parents||[]).includes(p.id));
+const down=(p,s=new Set)=>{kidsOf(p).forEach(k=>{if(!s.has(k.id)){s.add(k.id);down(k,s)}});return s},up=(p,s=new Set)=>{parentsOf(p).forEach(k=>{if(!s.has(k.id)){s.add(k.id);up(k,s)}});return s};
+const life=p=>p.born||p.died?(p.died?[(p.born||'').slice(0,4)||'…',p.died.slice(0,4)].join(' – '):p.born.slice(0,4)):'';
+function tree(){
+  const box=$('#tr'),all=D.people;
+  if(!all.length){box.style.cssText='';box.innerHTML='<div class="in"><div class="none"><span>'+T('Древо начинается с одного человека')+'</span>'+(edit?'<button class="btn" data-new="person">'+T('Добавить первого')+'</button>':'')+'</div></div>';return}
+  const sm=innerWidth<700,S=sm?122:172,O=sm?88:124,RH=sm?218:276,gen={};
+  all.forEach(p=>gen[p.id]=0);
+  for(let r=0;r<=all.length*2;r++){let c=0;for(const p of all){const s=byId(p.partner),g=Math.max(gen[p.id],s?gen[s.id]:0,...parentsOf(p).map(q=>gen[q.id]+1));if(g!==gen[p.id]&&g<=all.length){gen[p.id]=g;c=1}}if(!c)break}
+  for(let r=0;r<all.length;r++){let c=0;for(const p of all){const s=byId(p.partner);if(parentsOf(p).length||s&&parentsOf(s).length)continue;const k=[...kidsOf(p),...(s?kidsOf(s):[])];if(!k.length)continue;const g=Math.min(...k.map(q=>gen[q.id]))-1;if(g>gen[p.id]){gen[p.id]=g;if(s)gen[s.id]=g;c=1}}if(!c)break}
+  const rows=[],un={};[...all].sort((a,b)=>(a.born||'9').localeCompare(b.born||'9')).forEach(p=>{if(un[p.id])return;const s=byId(p.partner),u={m:s&&!un[s.id]&&s.id!==p.id?[p,s]:[p]};u.m.forEach(q=>un[q.id]=u);(rows[gen[p.id]]??=[]).push(u)});
+  const R=rows.filter(Boolean),X=p=>{const u=un[p.id];return u.x+(u.m.indexOf(p)-(u.m.length-1)/2)*S},mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  R.forEach(r=>r.forEach((u,i)=>u.x=(i-(r.length-1)/2)*S*2));
+  for(let k=0;k<120;k++)for(const r of k%2?R:[...R].reverse()){
+    for(const u of r){
+      if(u.m.length>1&&k<100){const c=u.m.map(p=>{const q=parentsOf(p);return q.length?mean(q.map(X)):null});if(c[0]!==null&&c[1]!==null?c[0]>c[1]:c[0]!==null?c[0]>u.x+S:c[1]!==null&&c[1]<u.x-S)u.m.reverse()}
+      const t=[];u.m.forEach(p=>{const q=parentsOf(p);if(q.length)t.push(mean(q.map(X))-(X(p)-u.x))});const kd=[...new Set(u.m.flatMap(kidsOf))];if(kd.length)t.push(mean(kd.map(X)));u.t=t.length?mean(t):u.x}
+    r.sort((a,b)=>a.t-b.t);r.forEach((u,i)=>{const p=r[i-1];u.x=p?Math.max(u.t,p.x+(p.m.length+u.m.length)/2*S+S*.18):u.t});const d=mean(r.map(u=>u.t-u.x));r.forEach(u=>u.x+=d)}
+  const xs=all.map(X),pad=S*.62,W=Math.max(...xs)-Math.min(...xs)+pad*2,ox=pad-Math.min(...xs),H=R.length*RH,Y=p=>R.findIndex(r=>r.includes(un[p.id]))*RH+34,px=p=>X(p)+ox;
+  let ln='',kn='';const path=(d,ids)=>{ln+='<path d="'+d+'" data-i="'+esc(ids.join(' '))+'"/><path class="pu" pathLength="100" style="animation-delay:-'+(ln.length%45)/10+'s" d="'+d+'" data-i="'+esc(ids.join(' '))+'"/>'};
+  const knot=u=>{const x=u.x+ox,y=Y(u.m[0])+O/2;return[x,y+O*.2]};
+  R.flat().forEach(u=>{if(u.m.length<2)return;const[x,y]=knot(u),g=S/2-O/2+3;path('M'+(x-g)+' '+(y-O*.2)+'Q'+x+' '+(y+O*.2)+' '+(x+g)+' '+(y-O*.2),u.m.map(p=>p.id));kn+='<circle cx="'+x+'" cy="'+y+'" r="5" data-i="'+esc(u.m.map(p=>p.id).join(' '))+'"/>'});
+  all.forEach(p=>{const q=parentsOf(p);if(!q.length)return;const go=(x,y,ids)=>{const x2=px(p),y2=Y(p)-10,m=(y2-y)*.62;path('M'+x+' '+y+'C'+x+' '+(y+m)+' '+x2+' '+(y2-m)+' '+x2+' '+y2,[p.id,...ids])};
+    if(q.length===2&&un[q[0].id]===un[q[1].id]){const[x,y]=knot(un[q[0].id]);go(x,y,q.map(a=>a.id))}else q.forEach(a=>go(px(a),Y(a)+O+(life(a)?66:44),[a.id]))});
+  box.style.cssText='width:'+W+'px;height:'+H+'px;--S:'+S+'px;--O:'+O+'px';
+  box.innerHTML='<svg class="ln" aria-hidden="true"><defs><linearGradient id="gl1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="'+W+'" y2="'+H+'"><stop stop-color="#fbe6b8"/><stop offset=".5" stop-color="#c8924a"/><stop offset="1" stop-color="#fbe6b8"/></linearGradient></defs>'+ln+kn+'</svg>'+all.map((p,i)=>'<button class="node '+['','g','e'][i%3]+'" data-p="'+esc(p.id)+'" style="left:'+px(p)+'px;top:'+Y(p)+'px;--dl:-'+i*1.3%7+'s"><span class="orb">'+(p.media?.[0]&&!p.media[0].art?med(p.media[0],''):'<em>'+esc([...p.name][0]?.toUpperCase())+'</em>')+'</span><b>'+esc(L10(p,'name'))+'</b><small>'+esc(life(p))+'</small></button>').join('');
+  const ts=$('#ts');ts.scrollLeft=(ts.scrollWidth-ts.clientWidth)/2;
+}
+{const box=$('#tr'),hi=e=>{const n=e.target.closest('.node');if(!n)return;const p=byId(n.dataset.p);if(!p)return;const s=new Set([p.id,p.partner,...up(p),...down(p)]);box.classList.add('hov');box.querySelectorAll('.node').forEach(x=>x.classList.toggle('on',s.has(x.dataset.p)));box.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x.dataset.i.split(' ').every(i=>s.has(i))))},lo=()=>box.classList.remove('hov');
+box.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')e.target.closest('.node')?hi(e):lo()});box.addEventListener('pointerleave',lo);box.addEventListener('focusin',hi);box.addEventListener('focusout',lo)}
+
+/* ---------- музыка: музыкальная шкатулка. Своя тема и мотив «В лесу родилась ёлочка» (Л. Бекман, 1905) ---------- */
+const BEAT=.78,CH={C:[36,60,64,67],A:[33,57,60,64],F:[29,57,60,65],G:[31,55,59,62]};
+const BARS='CAFGCAFG'+'CCCGFCCC'+'AFCGAFGG'+'CCCGFCCC';
+const YOLKA=[[76,1],[76,1],[74,1],[76,1],[72,1.5],[67,.5],[67,1],[67,1],[76,1],[76,1],[77,1],[74,1],[79,3],[67,1],[69,1],[69,1],[77,1],[77,1],[76,1.5],[74,.5],[72,1],[67,1],[76,1],[76,1],[74,1],[76,1],[72,4]];
+const TUNE=[[76,2],[79,1],[76,1],[72,3],[74,1],[77,2],[76,1],[74,1],[74,4],[76,2],[79,1],[84,1],[81,3],[79,1],[77,2],[81,1],[79,1],[79,3],[67,1],...YOLKA,[76,2],[72,1],[76,1],[77,2],[76,1],[74,1],[76,2],[72,1],[67,1],[74,4],[76,2],[81,1],[76,1],[81,2],[79,1],[77,1],[79,2],[77,1],[74,1],[71,2],[74,1],[67,1],...YOLKA];
+const SCORE=[];{let b=0;for(const[n,d]of TUNE){SCORE.push([b,'box',n+12,.2]);if(b>=96)SCORE.push([b+.02,'box',n+24,.045]);b+=d}
+  [...BARS].forEach((c,i)=>{const[r,...k]=CH[c],t=i*4;SCORE.push([t,'pad',k,.05]);SCORE.push([t,'low',r+12,.17],[t+2,'low',r+19,.1]);[0,1,2,1,2,1,0,1].forEach((j,n)=>SCORE.push([t+n/2,'box',k[j]+(n===4?12:0),n%2?.04:.06]));if(i>3)for(let n=0;n<8;n++)SCORE.push([t+n/2,'jin',0,n%2?.012:.026])});SCORE.sort((a,b)=>a[0]-b[0])}
+const hz=n=>440*2**((n-69)/12);let hiss;
+function tone(c,out,type,n,v,t){
+  const osc=(f,a,d,w='sine',at=.004)=>{const o=c.createOscillator(),g=c.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(a,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)};
+  if(type==='box'){const f=hz(n);osc(f,v,2.6);osc(f*2,v*.22,1.5);osc(f*3.98,v*.1,.6);osc(f*6.2,v*.035,.18)}
+  else if(type==='low'){osc(hz(n),v,2.4,'sine',.03);osc(hz(n)*2,v*.25,1.2,'sine',.03)}
+  else if(type==='pad'){const lp=c.createBiquadFilter(),g=c.createGain(),d=BEAT*4;lp.type='lowpass';lp.frequency.value=850;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+1.1);g.gain.setValueAtTime(v,t+d-.3);g.gain.linearRampToValueAtTime(.0001,t+d+1.2);lp.connect(g).connect(out);for(const k of n)for(const e of[-5,5]){const o=c.createOscillator();o.type='triangle';o.frequency.value=hz(k);o.detune.value=e;o.connect(lp);o.start(t);o.stop(t+d+1.3)}}
+  else{if(!hiss||hiss.sampleRate!==c.sampleRate){hiss=c.createBuffer(1,c.sampleRate*.2,c.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=hiss;f.type='bandpass';f.frequency.value=8200;f.Q.value=1.6;g.gain.setValueAtTime(v*3,t);g.gain.exponentialRampToValueAtTime(.0001,t+.13);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+.2)}
+}
+function desk(c){
+  const bus=c.createGain(),end=c.createGain(),wet=c.createGain(),rv=c.createConvolver(),cp=c.createDynamicsCompressor(),n=c.sampleRate*3|0,ir=c.createBuffer(2,n,c.sampleRate);
+  for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}
+  rv.buffer=ir;wet.gain.value=.42;bus.connect(end);bus.connect(rv).connect(wet).connect(end);end.connect(cp).connect(c.destination);return{bus,end}
+}
+let ac,mix,snd=false,at=0,t0=0,tick,off;
+function ahead(){if(!snd)return;while(true){const e=SCORE[at%SCORE.length],t=t0+(e[0]+(at/SCORE.length|0)*128)*BEAT;if(t>ac.currentTime+3)break;if(t>ac.currentTime-.05)tone(ac,mix.bus,e[1],e[2],e[3],Math.max(t,ac.currentTime));at++}}
+async function sound(on){
+  snd=on;$('#snd').setAttribute('aria-pressed',on);clearInterval(tick);clearTimeout(off);
+  try{
+    if(on){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext);mix=desk(ac);mix.end.gain.value=0;t0=ac.currentTime+.25}await ac.resume();mix.end.gain.cancelScheduledValues(ac.currentTime);mix.end.gain.setTargetAtTime(.95,ac.currentTime,.5);ahead();tick=setInterval(ahead,500)}
+    else if(ac){mix.end.gain.cancelScheduledValues(ac.currentTime);mix.end.gain.setTargetAtTime(0,ac.currentTime,.25);off=setTimeout(()=>ac.suspend(),1300)}
+  }catch{snd=false;$('#snd').setAttribute('aria-pressed',false)}
+}
+const chime=()=>{if(snd&&ac)[0,1,2].forEach(i=>tone(ac,mix.bus,'box',[84,88,91,96][(Math.random()*2|0)+i],.05,ac.currentTime+i*.11))};
+$('#snd').onclick=()=>sound(!snd);
+
+/* ---------- 3D: огни складываются в ёлку, год, звёзды и сердце ---------- */
+const TAN=Math.tan(Math.PI/9)*15;let VW=innerWidth,VH=innerHeight,HW=TAN*VW/VH,ry=0,rv=0,drag=null,mx=0,my=0,sx=0,sy=0,ptr=0;
+const cone=h=>2.75*Math.pow(1-h,.92);
+let pics=[];
+function orbit(){
+  $$('.pic').forEach(e=>e.remove());
+  const l=sorted().filter(m=>m.media[0]),n=VW<700?9:13,list=[...l.filter(m=>m.fav),...l.filter(m=>!m.fav)].sort((a,b)=>!!a.demo-!!b.demo).slice(0,n);
+  pics=list.map((m,i)=>{const e=document.createElement('button'),h=(i+.5)/list.length;e.className='pic';e.dataset.m=m.id;e.setAttribute('aria-label',L10(m,'title')||T('Снимок'));e.innerHTML=med(m.media[0],'')+'<span></span>';$('#scene').append(e);
+    const r=ratio(m.media[0]);return{e,sh:e.lastChild,y:-2.75+h*5.3,rad:cone(h*.86)+.95,a:i*2.39996,w:1.42*Math.sqrt(r),h:1.42/Math.sqrt(r)}});
+}
+let P3=null,setYear=()=>{},boom=()=>{};
+const U={t:{value:0},px:{value:1},ry:{value:0},w:{value:null},oT:{value:null},oY:{value:null},oH:{value:null},s:{value:null},m:{value:null},flip:{value:0}};
+if(window.THREE)try{
+  const T=THREE,ren=new T.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:false,powerPreference:'high-performance'}),cam=new T.PerspectiveCamera(40,1,.1,80),sc=new T.Scene;cam.position.z=15;ren.setClearColor(0,0);
+  const N=VW<760?15000:32000,R=rng(11),A=k=>new Float32Array(N*k),aT=A(3),aG=A(3),aY=A(3),aH=A(3),aC=A(3),aS=A(3);
+  const BB=Array.from({length:84},(_,i)=>{const h=.03+.88*(i/84),a=i*2.39996,r=cone(h)*1.03;return[Math.cos(a)*r,-3.4+h*7.1,Math.sin(a)*r,i%3]});
+  const COL={g:[1,.72,.34],i:[1,.93,.78],r:[1,.09,.16],e:[.07,.5,.31],d:[.03,.27,.18]};
+  for(let i=0;i<N;i++){
+    const k=R(),j=i*3;let x,y,z,c,s,a=R()*6.2832;
+    if(k<.55){const h=1-Math.sqrt(R()),f=(h*10)%1,r=cone(h)*(1.12-.42*f)*Math.sqrt(.25+.75*R());x=Math.cos(a)*r;z=Math.sin(a)*r;y=-3.4+h*7.1-r*.1;c=R()<.14?COL.g:R()<.5?COL.e:COL.d;s=c===COL.g?.10:.115}
+    else if(k<.78){const h=1-Math.sqrt(R()),q=(1-h)*6.2832*6.5,r=cone(h)*1.1;const e=R()<.6?.07:.42,b=()=>(R()+R()-1)*e;x=Math.cos(q)*r+b();z=Math.sin(q)*r+b();y=-3.4+h*7.1+b();c=R()<.85?COL.g:COL.i;s=R()<.05?.3:.045+R()*.05}
+    else if(k<.875){const b=BB[R()*BB.length|0],u=R()*2-1,q=Math.sqrt(1-u*u),r=.15;x=b[0]+Math.cos(a)*q*r;y=b[1]+u*r;z=b[2]+Math.sin(a)*q*r;c=[COL.r,COL.g,COL.r][b[3]];s=.12}
+    else if(k<.905){const f=Math.abs(((a/6.2832*5)%1)-.5)*2,r=(.17+.36*f*f)*Math.sqrt(R());x=Math.sin(a)*r;y=3.98+Math.cos(a)*r;z=(R()-.5)*.12;c=COL.i;s=.13}
+    else{const r=1+Math.pow(R(),.7)*6,q=a+r*.5;x=Math.cos(q)*r;z=Math.sin(q)*r;y=-3.52+Math.sin(r*2+a)*.05;c=R()<.6?COL.g:COL.i;s=.05+R()*.06}
+    aT.set([x,y,z],j);aC.set(c,j);aS.set([s,R()*6.2832,R()],j);
+    aG.set([(R()-.5)*30,(R()-.5)*17,-15+R()*18],j);
+    let X,Y;const ins=(u,v)=>{const e=u*u+v*v-1;return e*e*e-u*u*v*v*v<0};do{X=R()*2.4-1.2;Y=R()*2.4-1.1}while(!ins(X,Y)||(ins(X*1.12,Y*1.12)&&R()>.3));aH.set([X*2.5,Y*2.5-.35,(R()-.5)*(ins(X*1.1,Y*1.1)?1.6:.5)],j);
+  }
+  const g=new T.BufferGeometry,at=(n,a)=>g.setAttribute(n,new T.BufferAttribute(a,3));at('position',aT);at('aG',aG);at('aY',aY);at('aH',aH);at('aC',aC);at('aS',aS);
+  U.w.value=new T.Vector4(0,1,0,0);for(const k of['oT','oY','oH','s','m'])U[k].value=new T.Vector3;
+  const blend={transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendEquation:T.AddEquation};
+  const FR='varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5)*2.;float a=max(0.,1.-d);a=a*a*(.55+1.6*a*a*a);gl_FragColor=vec4(vC*a*vA,0.);}';
+  const VS='uniform float t,px,ry,flip;uniform vec4 w;uniform vec3 oT,oY,oH,s,m;attribute vec3 aG,aY,aH,aC,aS;varying vec3 vC;varying float vA;void main(){vec3 p=position;float o=step(3.55,p.y)*step(length(p.xz),.7),c=mix(cos(ry),1.,o),n=mix(sin(ry),0.,o);p=vec3(c*p.x+n*p.z,p.y,c*p.z-n*p.x);if(flip>.5)p.y=-7.1-p.y;p=p*s.x+oT;vec3 g=aG;g.x+=sin(t*.07+aS.y)*1.1;g.y+=cos(t*.05+aS.y*2.)*.8;vec3 y=aY*s.y+oY;y.z+=sin(t*.9+aS.y*4.)*.09;float b=pow(max(0.,sin(t*2.6)),8.);vec3 h=aH*s.z*(1.+.05*b)+oH;vec4 v=smoothstep(vec4(0.),vec4(1.),clamp(w*1.5-aS.z*.5*(1.-w),0.,1.));v/=max(.001,v.x+v.y+v.z+v.w);vec3 q=p*v.x+g*v.y+y*v.z+h*v.w;float k=1.-max(max(v.x,v.y),max(v.z,v.w));float a=k*(1.6+aS.z*3.);q.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*q.xz;q+=vec3(sin(aS.y*3.+t),cos(aS.y*5.+t),0.)*k*1.5;vec2 d=q.xy-m.xy;q.xy+=normalize(d+.0001)*m.z*.75*exp(-dot(d,d)*1.5);vec4 mv=viewMatrix*vec4(q,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(90.,aS.x*mix(1.,.85,v.y)*px/-mv.z);float tw=.62+.38*sin(t*(1.2+aS.z*3.)+aS.y*7.);vA=tw*dot(v,vec4(1.,.17,.26*min(1.,s.y),.42))*(flip>.5?.2*v.x:1.);vC=mix(aC,mix(vec3(1.,.72,.36),vec3(1.,.94,.8),aS.z),v.z*.85+v.y*.6);vC=mix(vC,mix(vec3(1.,.07,.15),vec3(1.,.62,.4),aS.z*aS.z*aS.z),v.w);}';
+  const mat=f=>new T.ShaderMaterial({...blend,vertexShader:VS,fragmentShader:FR,uniforms:{...U,flip:{value:f}}}),pts=new T.Points(g,mat(0)),ref=new T.Points(g,mat(1));pts.frustumCulled=ref.frustumCulled=false;sc.add(ref,pts);
+  /* снег */
+  const M=VW<760?700:1700,sp=new Float32Array(M*3),ss=new Float32Array(M*3);for(let i=0;i<M;i++){sp.set([(R()-.5)*26,R()*16,-9+R()*19],i*3);ss.set([.05+R()*.1,R()*6.28,.35+R()*.8],i*3)}
+  const sg=new T.BufferGeometry;sg.setAttribute('position',new T.BufferAttribute(sp,3));sg.setAttribute('aS',new T.BufferAttribute(ss,3));const snow=new T.Points(sg,new T.ShaderMaterial({...blend,uniforms:{t:U.t,px:U.px,m:U.m},vertexShader:'uniform float t,px;uniform vec3 m;attribute vec3 aS;varying vec3 vC;varying float vA;void main(){vec3 p=position;p.y=mod(p.y-t*aS.z,16.)-8.;p.x+=sin(t*.5+aS.y)*.7;p.x=mod(p.x+t*.12+13.,26.)-13.;vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=min(26.,aS.x*px/-v.z);vC=vec3(.9,.95,1.);vA=.5*smoothstep(1.,4.,-v.z);}',fragmentShader:FR}));snow.frustumCulled=false;sc.add(snow);
+  /* салют */
+  const B=8,Q=260,bp=new Float32Array(B*Q*3),bi=new Float32Array(B*Q);for(let i=0;i<B*Q;i++){const u=R()*2-1,a=R()*6.2832,q=Math.sqrt(1-u*u),v=.75+R()*.35;bp.set([Math.cos(a)*q*v,u*v,Math.sin(a)*q*v],i*3);bi[i]=i/Q|0}
+  const bu={t:U.t,px:U.px,b:{value:Array.from({length:B},()=>new T.Vector4(0,0,0,-99))},c:{value:Array.from({length:B},()=>new T.Vector3)}},bg=new T.BufferGeometry;bg.setAttribute('position',new T.BufferAttribute(bp,3));bg.setAttribute('aI',new T.BufferAttribute(bi,1));
+  const fw=new T.Points(bg,new T.ShaderMaterial({...blend,uniforms:bu,vertexShader:'uniform float t,px;uniform vec4 b[8];uniform vec3 c[8];attribute float aI;varying vec3 vC;varying float vA;void main(){int i=int(aI+.5);vec4 o=b[i];float a=t-o.w;vec3 p=o.xyz+position*2.7*(1.-exp(-2.4*a));p.y-=.32*a*a;vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;float k=a<0.||a>2.8?0.:1.;gl_PointSize=k*.24*px/-v.z*(1.-a*.2);vC=mix(vec3(1.,.95,.8),c[i],min(1.,a*1.6));vA=k*pow(max(0.,1.-a/2.8),1.4)*(.7+.5*sin(a*30.+position.x*40.));}',fragmentShader:FR}));fw.frustumCulled=false;sc.add(fw);
+  let bn=0;boom=(x,y)=>{const i=bn++%B,c=[COL.g,COL.r,COL.i,[.3,1,.65]][Math.random()*4|0];bu.b.value[i].set(x??(Math.random()-.5)*HW*1.7,y??Math.random()*4,-1,U.t.value);bu.c.value[i].set(...c);chime()};
+  setYear=y=>{const go=()=>{const c=document.createElement('canvas');c.width=900;c.height=360;const x=c.getContext('2d');x.font='600 330px "Bodoni Moda","Times New Roman",serif';x.textAlign='center';x.textBaseline='middle';const f=Math.min(1,860/x.measureText(y).width);x.translate(450,180);x.scale(f,f);x.fillText(y,0,0);const d=x.getImageData(0,0,900,360).data,o=[];let lo=360,hi=0;for(let j=0;j<360;j+=2)for(let i=0;i<900;i+=2)if(d[(j*900+i)*4+3]>120){o.push(i,j);lo=Math.min(lo,j);hi=Math.max(hi,j)}if(!o.length)return;const mid=(lo+hi)/2;for(let i=0;i<N;i++){const k=(Math.random()*o.length/2|0)*2;aY[i*3]=(o[k]-450+Math.random()*2)*.0111;aY[i*3+1]=(mid-o[k+1]+Math.random()*2)*.0111;aY[i*3+2]=(Math.random()-.5)*.5}g.attributes.aY.needsUpdate=true};go();document.fonts?.load('600 100px "Bodoni Moda"','2027').then(go).catch(()=>{})};
+  let pr=Math.min(devicePixelRatio||1,1.6);const size=()=>{ren.setPixelRatio(pr);ren.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix();U.px.value=VH*pr/(2*Math.tan(Math.PI/9))};
+  P3={size,draw(){ref.visible=U.w.value.x>.05;ren.render(sc,cam)},slow(){if(pr>1)pr=1;else g.setDrawRange(0,N/2|0);size()}};
+}catch(e){P3=null}
+const SEC=['top','count','moments','tree','letters','final'].map(i=>$('#'+i)),SH=[0,2,1,1,1,3],W4=[0,1,0,0];let first=0;
+const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+function frame(t,dt){
+  const y=scrollY,un=2*TAN/VH,rc=SEC.map(e=>e.getBoundingClientRect()),land=VW/VH>1.15;
+  let w=[1,0,0,0],st=0;for(let i=1;i<SEC.length;i++){const k=ease((VH-rc[i].top)/(VH*.95));w=w.map((v,j)=>v+((SH[i]===j?1:0)-v)*k);if(rc[i].top<VH*.55)st=i}
+  if($('#bg').dataset.s!==SEC[st].id)$('#bg').dataset.s=SEC[st].id;
+  if(!first)first=t;const f=calm?1:Math.min(1,dt*(.00035+.0011*Math.min(1,(t-first)/7000)));for(let j=0;j<4;j++)W4[j]+=(w[j]-W4[j])*f;
+  if(!drag){rv+=((calm?0:.0009)-rv)*.018}ry+=rv*dt/16;sx+=(mx-sx)*.022;sy+=(my-sy)*.022;
+  const s=land?1.06:Math.max(.5,Math.min(.76,HW*2/8.4)),ox=land?HW*.44:0,oy=(land?-.25:TAN-4.55*s-1.05)+y*un;
+  if(P3){U.t.value=t/1000*.55;U.ry.value=ry;U.w.value.set(...W4);U.oT.value.set(ox+sx*.25,oy,0);U.s.value.set(s,Math.min(1.15,HW*1.8/9.6),Math.min(1,HW*1.7/6.6));
+    U.oY.value.set(sx*.3,TAN-($('#count .in').getBoundingClientRect().top+VH*.3)*un,0);U.oH.value.set(sx*.2,TAN-(rc[5].top+VH*.31)*un,0);
+    U.m.value.set((mx)*HW,-my*TAN,ptr);P3.draw()}
+  const vis=W4[0]>.12;
+  for(const p of pics){
+    p.e.style.visibility=vis?'visible':'hidden';if(!vis)continue;
+    const a=p.a+ry*1.0,X=Math.sin(a)*p.rad*s+ox+sx*.4,Z=Math.cos(a)*p.rad*s,Y=(p.y+Math.sin(t*.0003+p.a)*.07)*s+oy,k=15/(15-Z),c=VH/2/TAN,w0=p.w*s*c,h0=p.h*s*c;
+    p.e.style.width=w0.toFixed(1)+'px';p.e.style.height=h0.toFixed(1)+'px';p.e.style.zIndex=Math.round(50+Z*8)+(Z>0?1:-1);p.sh.style.opacity=Math.max(0,.34-Z*.14);p.e.style.opacity=ease((W4[0]-.12)/.6);
+    p.e.style.transform='translate('+(VW/2+X*k*c-w0/2).toFixed(1)+'px,'+(VH/2-Y*k*c-h0/2).toFixed(1)+'px) perspective(900px) scale('+(k*(.7+.3*W4[0])).toFixed(3)+') rotateY('+(Math.sin(a)*32).toFixed(1)+'deg)'}
+}
+let lt=0,slow=0,cnt=0;
+function loop(t){const raw=t-lt,dt=Math.min(250,raw);lt=t;if(!$('#view').open&&!document.hidden){frame(t,dt);if(raw<150&&++cnt>50&&cnt<400){slow+=dt;if(cnt%80===0){if(slow/80>30)P3?.slow();slow=0}}else if(cnt===50)slow=0}requestAnimationFrame(loop)}
+const scn=$('#scene');let moved=0;
+scn.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,l:e.clientX};moved=0});
+addEventListener('pointermove',e=>{
+  mx=e.clientX/VW*2-1;my=e.clientY/VH*2-1;ptr=e.pointerType==='mouse'?1:0;
+  if(drag){rv=(e.clientX-drag.l)*.0042;ry+=rv*.4;drag.l=e.clientX;moved=Math.max(moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y))}
+  if(calm||e.pointerType==='touch')return;
+  const c=e.target.closest?.('.card');if(c){const b=c.firstChild.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,q=c.classList.contains('big')?.35:1;for(const[k,v]of Object.entries({'--y':(x-.5)*9*q+'deg','--x':(.5-y)*7*q+'deg','--px':(.5-x)*3+'%','--py':(.5-y)*3+'%','--gx':x*100+'%','--gy':y*100+'%'}))c.style.setProperty(k,v)}
+},{passive:true});
+for(const k of['pointerup','pointercancel'])addEventListener(k,()=>drag=null);
+scn.addEventListener('click',e=>{if(e.target.closest('.pic')||moved>7||calm)return;boom((e.clientX/VW*2-1)*HW,-(e.clientY/VH*2-1)*TAN)});
+$('#wall').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){for(const k of['--x','--y','--px','--py'])c.style.removeProperty(k);c.querySelector('video')?.pause()}});
+$('#wall').addEventListener('pointerover',e=>e.target.closest('.card')?.querySelector('video')?.play().catch(()=>{}));
+let ow=0;function size(){const b=$('#bg');const W=b.clientWidth;if(W!==VW||Math.abs(innerHeight-VH)>130||!ow){VH=innerHeight;document.documentElement.style.setProperty('--H',VH+'px')}VW=W;HW=TAN*VW/VH;P3?.size();if(ow!==VW){ow=VW;tree();orbit()}if(calm)frame(0,16)}
+addEventListener('resize',size);if(calm)addEventListener('scroll',()=>frame(0,16),{passive:true});
+
+/* ---------- просмотр и фильм ---------- */
+const view=$('#view');let slides=[],si=0,ft;
+const slidesOf=l=>l.flatMap(m=>m.media.map(x=>({m,x})));
+function show(i){
+  if(!slides.length)return;si=(i+slides.length)%slides.length;const{m,x}=slides[si];
+  const st=$('#stage'),old=[...st.children],film=view.classList.contains('film');st.insertAdjacentHTML('beforeend',med(x,L10(m,'title')||T('Снимок'),1));film?setTimeout(()=>old.forEach(e=>e.remove()),2600):old.forEach(e=>e.remove());$('#blur').style.backgroundImage=x.video?'none':'url("'+src(x)+'")';
+  $('#vt').textContent=L10(m,'title')||T('Без названия');$('#vd').textContent=[fd(m.date),L10(m,'place'),(m.who||[]).map(id=>L10(D.people.find(p=>p.id===id)||{},'name')).filter(Boolean).join(', ')].filter(Boolean).join(' · ');$('#vp').textContent=L10(m,'text')||'';
+  clearTimeout(ft);if(view.classList.contains('film')){const b=$('#bar');b.style.animation='none';b.offsetWidth;b.style.animation='';ft=setTimeout(()=>show(si+1),10000)}
+  const n=slides[(si+1)%slides.length].x;if(!n.video)new Image().src=src(n);
+}
+function open(l,id,film){
+  slides=slidesOf(l);if(!slides.length)return;const go=()=>{view.showModal();setFilm(film);show(Math.max(0,slides.findIndex(s=>s.m.id===id)))};
+  const el=!film&&!calm&&document.startViewTransition&&document.activeElement?.closest?.('.card,.pic')?.querySelector('img');
+  if(el){el.style.viewTransitionName='shot';const v=document.startViewTransition(()=>{el.style.viewTransitionName='';go();const s=$('#stage').firstChild;if(s){s.style.animation='none';s.style.viewTransitionName='shot'}});v.ready.catch(()=>{});v.finished.finally(()=>{const s=$('#stage').firstChild;if(s)s.style.viewTransitionName=''})}else go();
+}
+function setFilm(on){view.classList.toggle('film',!!on);clearTimeout(ft);$('#vf').setAttribute('aria-label',on?T('Пауза'):T('Фильм'));$('#vf').innerHTML='<svg class="i" viewBox="0 0 24 24">'+(on?'<path d="M8 5v14M16 5v14"/>':'<path fill="currentColor" d="M7 5v14l11-7z"/>')+'</svg>';}
+$('#film').onclick=()=>{if(!snd)sound(true);open(sorted().reverse(),null,true)};
+$('#vf').onclick=()=>{setFilm(!view.classList.contains('film'));show(si)};
+$('#vn').onclick=()=>show(si+1);$('#vb').onclick=()=>show(si-1);$('#vx').onclick=()=>view.close();
+view.addEventListener('close',()=>{setFilm(false);$('#stage').innerHTML=''});
+$('#ve').onclick=()=>{const m=slides[si].m;view.close();form('moment',m)};
+view.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(si+1);if(e.key==='ArrowLeft')show(si-1)});
+let tx;$('#stage').addEventListener('pointerdown',e=>tx=e.clientX);$('#stage').addEventListener('pointerup',e=>{const d=e.clientX-tx;if(Math.abs(d)>50)show(si+(d<0?1:-1))});
+
+/* ---------- клики ---------- */
+let gl8;function glide(s){
+  const e=$(s),a=scrollY,b=s==='#top'?0:e.getBoundingClientRect().top+a-(innerWidth<760?60:10),d=Math.min(5200,1500+Math.abs(b-a)*.55),t=performance.now();cancelAnimationFrame(gl8);if(calm)return scrollTo(0,b);
+  const go=n=>{const k=Math.min(1,(n-t)/d);scrollTo(0,a+(b-a)*(k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2));if(k<1)gl8=requestAnimationFrame(go)};gl8=requestAnimationFrame(go)}
+for(const k of['wheel','touchstart','keydown'])addEventListener(k,()=>cancelAnimationFrame(gl8),{passive:true});
+document.addEventListener('click',e=>{
+  const q=s=>e.target.closest(s);let b;
+  if(b=q('[data-lang]')){lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch{}return render()}
+  if(b=q('nav a,footer a')){e.preventDefault();return glide(b.getAttribute('href'))}
+  if(b=q('[data-new]'))return form(b.dataset.new);
+  if(b=q('.pic')){if(moved>7&&e.detail)return;b.focus();return open(sorted(),b.dataset.m)}
+  if(b=q('.card')){b.focus();return open(shown(),b.dataset.m)}
+  if(b=q('[data-f]')){F=b.dataset.f;return wall()}
+  if(b=q('[data-p]'))return person(D.people.find(p=>p.id===b.dataset.p));
+  if(edit&&(b=q('button[data-l]')))return form('letter',D.letters.find(l=>l.id===b.dataset.l));
+});
+$('#clean').onclick=()=>commit({t:'clean'},T('Примеры убраны'));
+const dlg=$('#form');const XB='<button type="button" class="x" data-x aria-label="'+T('Закрыть')+'"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+function person(p){
+  const n=D.moments.filter(m=>(m.who||[]).includes(p.id)).length,link=(t,l)=>l.length?'<div class="kin"><span>'+t+'</span>'+l.map(q=>'<button data-go="'+esc(q.id)+'">'+esc(L10(q,'name'))+'</button>').join('')+'</div>':'',s=byId(p.partner),dts=[p.born&&T('Дата рождения: ')+fd(p.born),p.died&&T('Дата смерти: ')+fd(p.died)].filter(Boolean).join('. ');
+  dlg.innerHTML=XB+'<h3 id="ft">'+esc(L10(p,'name'))+'</h3>'+(p.media?.[0]&&!p.media[0].art?med(p.media[0],L10(p,'name')).replace('<img','<img class="por"'):'')+(dts?'<p style="margin-bottom:12px">'+esc(dts)+'</p>':'')+(L10(p,'text')?'<p style="white-space:pre-line;margin-bottom:12px">'+esc(L10(p,'text'))+'</p>':'')+link(T('Родители:'),parentsOf(p))+link(T('Вместе с:'),s?[s]:[])+link(T('Дети:'),kidsOf(p))+'<div class="acts">'+(n?'<button class="btn" id="pm">'+T('Показать моменты (')+n+')</button>':'')+(edit?'<button class="btn k" id="pe">'+T('Изменить')+'</button>'+(parentsOf(p).length<2?'<button class="btn k" data-rel="parent">'+T('Добавить родителя')+'</button>':'')+(s?'':'<button class="btn k" data-rel="partner">'+T('Добавить пару')+'</button>')+'<button class="btn k" data-rel="child">'+T('Добавить ребёнка')+'</button>':'')+'</div>';
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;cur=null;
+  dlg.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>person(byId(b.dataset.go)));
+  dlg.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{const k=b.dataset.rel;form('person',null,null,k==='child'?{parents:[p.id,s?.id].filter(Boolean)}:k==='partner'?{partner:p.id}:{rel:p.id,of:L10(p,'name')})});
+  if(n)$('#pm').onclick=()=>{F='p'+p.id;wall();dlg.close();glide('#moments')};
+  if(edit)$('#pe').onclick=()=>form('person',p);
+}
+
+/* ---------- формы ---------- */
+const KIND=()=>({moment:['moments',T('Новый момент'),T('Изменить момент')],person:['people',T('Новый человек'),T('Изменить человека')],letter:['letters',T('Новое письмо'),T('Изменить письмо')],meta:['meta',T('Настройки сайта'),T('Настройки сайта')]});
+let cur=null,assets=null,art=null;
+const inp=(id,l,v,h,x='')=>'<label for="'+id+'">'+l+(h?'<small>'+h+'</small>':'')+'<input id="'+id+'" value="'+esc(v)+'" '+x+'></label>';
+const showD=s=>(s||'').split('-').reverse().join('.');
+const readD=s=>{s=s.trim();if(!s)return'';const m=s.match(/^(?:(?:(\d{1,2})[.\/ ])?(\d{1,2})[.\/ ])?(\d{4})$/);if(!m||m[2]&&(+m[2]<1||+m[2]>12))return null;if(m[1]&&(+m[1]<1||+m[1]>new Date(m[3],m[2],0).getDate()))return null;return[m[3],m[2]?.padStart(2,'0'),m[1]?.padStart(2,'0')].filter(Boolean).join('-')};
+function form(kind,it,vals,pre){
+  const k=KIND()[kind],n=!it,v=it||(kind==='meta'?D.meta:pre||{});let b='';
+  cur={kind,id:it?.id,keep:(v.media||[]).filter(m=>!m.art),files:[],busy:false,rel:pre?.rel};
+  const many=kind==='moment',oth=D.people.filter(p=>p.id!==it?.id),dn=it&&kind==='person'?down(it):new Set;
+  if(many||kind==='person')b+='<label class="drop" id="drop" for="fi"><span>'+(many?T('Выберите фото и видео или перетащите их сюда'):T('Выберите портрет'))+'<small>'+(many?T('Можно сразу несколько. Видео: MP4 или WebM до 32 МБ'):T('Лучше всего, когда лицо в центре'))+'</small></span><input type="file" id="fi" accept="image/*'+(many?',video/mp4,video/webm" multiple':'"')+'></label><div class="pre" id="pre"></div>';
+  if(many)b+=inp('f-title',T('Название'),v.title,'','maxlength="90"')+inp('f-date',T('Когда это было'),showD(v.date),T('Например 15.07.2019, 07.2019 или просто 2019'))+inp('f-place',T('Где'),v.place,'','maxlength="90"')+'<label for="f-text">'+T('История')+'<textarea id="f-text" maxlength="4000">'+esc(v.text)+'</textarea></label>'+(D.people.length?'<fieldset><legend>'+T('Кто на снимке')+'</legend>'+D.people.map(p=>'<label class="ck"><input type="checkbox" id="w-'+esc(p.id)+'" '+((v.who||[]).includes(p.id)?'checked':'')+'>'+esc(L10(p,'name'))+'</label>').join('')+'</fieldset>':'')+'<label class="ck"><input type="checkbox" id="f-fav" '+(n||v.fav?'checked':'')+'>'+T('Показать на ёлке')+'</label>';
+  if(kind==='person')b+=(v.of?'<p style="margin-bottom:16px">'+T('Родитель для: ')+esc(v.of)+'</p>':'')+inp('f-name',T('Имя'),v.name,'','maxlength="60"')+inp('f-born',T('Дата рождения'),showD(v.born),T('Можно только год'))+inp('f-died',T('Дата смерти'),showD(v.died),T('Оставьте пустым, если человек с вами'))+(oth.length?(v.rel?'':'<fieldset><legend>'+T('Родители, не больше двух')+'</legend>'+oth.filter(p=>!dn.has(p.id)).map(p=>'<label class="ck"><input type="checkbox" id="q-'+esc(p.id)+'" '+((v.parents||[]).includes(p.id)?'checked':'')+'>'+esc(L10(p,'name'))+'</label>').join('')+'</fieldset>')+'<label for="f-partner">'+T('Пара')+'<select id="f-partner"><option value="">'+T('Не указана')+'</option>'+oth.map(p=>'<option value="'+esc(p.id)+'" '+(v.partner===p.id?'selected':'')+'>'+esc(L10(p,'name'))+'</option>').join('')+'</select></label>':'')+'<label for="f-text">'+T('О человеке')+'<textarea id="f-text" maxlength="4000">'+esc(v.text)+'</textarea></label>';
+  if(kind==='letter')b+='<label for="f-text">'+T('Письмо')+'<textarea id="f-text" maxlength="3000">'+esc(v.text)+'</textarea></label>'+inp('f-from',T('От кого'),v.demo?'':v.from,'','maxlength="80"')+inp('f-open',T('Открыть в день'),showD(v.open),T('Необязательно, например 01.01.2035. До этого дня на письме будет только дата. Это сюрприз, а не защита: редакторы могут прочитать письмо раньше'));
+  if(kind==='meta')b+=inp('f-uz',T('Название на узбекском'),v.nameUz,T('Например имя вашей семьи'),'maxlength="40"')+inp('f-tuz',T('Строка под названием на узбекском'),v.tagUz,'','maxlength="120"')+inp('f-name',T('Название на русском'),v.name,'','maxlength="40"')+inp('f-tag',T('Строка под названием на русском'),v.tag,'','maxlength="120"')+inp('f-since',T('Мы вместе с'),showD(v.since),T('От этого дня пойдёт счётчик, например 12.06.2015'));
+  dlg.innerHTML=XB+'<h3 id="ft">'+(n?k[1]:k[2])+'</h3><form novalidate>'+b+'<p id="err" role="alert"></p><div class="acts"><button class="btn" id="save">'+T('Сохранить')+'</button>'+(n?'':'<button type="button" class="btn del" id="del">'+T('Удалить')+'</button>')+'</div></form>';
+  if(vals)for(const[i,x]of vals){const e=document.getElementById(i);if(e)e.type==='checkbox'?e.checked=x:e.value=x}
+  if(!dlg.open)dlg.showModal();previews();
+  const fi=$('#fi'),dr=$('#drop');
+  if(fi){fi.onchange=()=>{take([...fi.files]);fi.value=''};for(const t of['dragover','dragleave','drop'])dr.addEventListener(t,e=>{e.preventDefault();dr.classList.toggle('on',t==='dragover');if(t==='drop')take([...e.dataTransfer.files])})}
+  $('#form form').onsubmit=e=>{e.preventDefault();save()};
+  if(!n)$('#del').onclick=e=>{const d=e.currentTarget;if(d.dataset.s){commit({t:'del',k:k[0],id:it.id},T('Удалено'));return}d.dataset.s=1;d.textContent=T('Точно удалить');$('#err').textContent=T('Запись исчезнет с сайта, но останется в прошлых версиях страницы.')};
+}
+async function take(fs){
+  if(cur.kind==='person'){fs=fs.slice(0,1);cur.files=[];cur.keep=[]}
+  for(const f of fs){
+    if(/^video\/(mp4|webm)$/.test(f.type)){if(f.size>32*1048576){err(T('Видео «')+f.name+T('» больше 32 МБ'));continue}
+      const u=URL.createObjectURL(f),v=document.createElement('video');v.src=u;const ok=await new Promise(r=>{v.onloadedmetadata=()=>r(1);v.onerror=()=>r(0)});if(ok)cur.files.push({blob:f,u,w:v.videoWidth,h:v.videoHeight,video:1});else err(T('Видео «')+f.name+T('» не читается'));continue}
+    try{
+      const head=new TextDecoder('latin1').decode(await f.slice(0,131072).arrayBuffer()),d=head.match(/((?:19|20)\d\d):(\d\d):(\d\d) \d\d:\d\d:\d\d/),fdt=document.getElementById('f-date');if(d&&fdt&&!fdt.value)fdt.value=d[3]+'.'+d[2]+'.'+d[1];
+      const bm=await createImageBitmap(f),s=Math.min(1,2000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*s|0;c.height=bm.height*s|0;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));cur.files.push({blob,u:URL.createObjectURL(blob),w:c.width,h:c.height});
+    }catch{err(T('Не получилось открыть «')+f.name+T('». Снимки HEIC с айфона сначала сохраните как JPEG'))}
+  }previews();
+}
+const err=s=>{const e=$('#err');if(e)e.textContent=s};
+function previews(){const b=$('#pre');if(!b)return;b.innerHTML=[...cur.keep.map((m,i)=>['k'+i,src(m),m.video]),...cur.files.map((f,i)=>['f'+i,f.u,f.video])].map(([k,u,v])=>'<button type="button" data-rm="'+k+'" aria-label="'+T('Убрать файл')+'">'+(v?'<video src="'+esc(u)+'" muted></video>':'<img src="'+esc(u)+'" alt="">')+'</button>').join('');b.querySelectorAll('button').forEach(e=>e.onclick=()=>{cur[e.dataset.rm[0]==='k'?'keep':'files'].splice(+e.dataset.rm.slice(1),1);previews()})}
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-x]'))dlg.close()});
+dlg.addEventListener('cancel',e=>{if(cur?.busy)e.preventDefault()});dlg.addEventListener('close',()=>cur=null);
+async function save(){
+  if(!cur||cur.busy)return;const{kind,id}=cur,g=i=>document.getElementById(i)?.value.trim()||'',old=id&&D[KIND()[kind][0]].find(x=>x.id===id),it={id:id||uid()};err('');
+  const dt=i=>{const r=readD(g(i));if(r===null){err(T('Дату напишите так: 15.07.2019, 07.2019 или 2019'));document.getElementById(i).focus();throw 0}return r};
+  try{
+    if(kind==='moment'){Object.assign(it,{title:g('f-title'),date:dt('f-date'),place:g('f-place'),text:g('f-text'),who:D.people.filter(p=>document.getElementById('w-'+p.id)?.checked).map(p=>p.id),fav:$('#f-fav').checked?1:0});if(!cur.keep.length&&!cur.files.length&&!old?.demo){err(T('Добавьте хотя бы одно фото или видео'));return}}
+    if(kind==='person'){it.name=g('f-name');it.text=g('f-text');if(!it.name){err(T('Напишите имя'));return}it.born=dt('f-born');it.died=dt('f-died');it.partner=g('f-partner');it.parents=D.people.filter(p=>document.getElementById('q-'+p.id)?.checked).map(p=>p.id);if(it.parents.length>2){err(T('Выберите не больше двух родителей'));return}if(it.partner&&it.parents.includes(it.partner)){err(T('Один человек не может быть и родителем, и парой'));return}}
+    if(kind==='letter'){it.text=g('f-text');it.from=g('f-from');it.open=dt('f-open');if(!it.text){err(T('Напишите хотя бы пару слов'));return}if(it.open&&it.open.length<10){err(T('Для письма нужен полный день, например 01.01.2035'));return}}
+    if(old?.ru)it.ru=Object.fromEntries(Object.entries(old.ru).filter(([k])=>old[k]===it[k]));
+    if(kind==='meta'){it.nameUz=g('f-uz');it.tagUz=g('f-tuz');it.name=g('f-name')||it.nameUz||'\u041d\u0430\u0448\u0430 \u0441\u0435\u043c\u044c\u044f';it.tag=g('f-tag');it.since=dt('f-since');delete it.id}
+  }catch(e){if(e)throw e;return}
+  const s=$('#save');cur.busy=true;s.disabled=true;
+  try{
+    if(kind==='moment'||kind==='person'){
+      it.media=[...cur.keep];let i=0;
+      while(cur.files.length){const f=cur.files[0];s.textContent=T('Загружаю ')+(++i)+T(' из ')+(i+cur.files.length-1);const r=LOCAL?{id:uid()}:await assets.upload(f.blob);if(LOCAL)URLs[r.id]=f.u;const m={id:r.id,w:f.w,h:f.h};if(f.video)m.video=1;it.media.push(m);cur.keep.push(m);cur.files.shift()}
+      if(!it.media.length&&old)it.media=old.media;
+    }
+    s.textContent=T('Сохраняю');await commit(kind==='meta'?{t:'meta',it}:{t:'put',k:KIND()[kind][0],it,rel:cur.rel},T('Сохранено'));
+  }catch(e){previews();err(T('Файл не загрузился: ')+(e?.message||T('проверьте интернет'))+T('. Нажмите «Сохранить» ещё раз.'))}
+  if(cur){cur.busy=false;s.disabled=false;s.textContent=T('Сохранить')}
+}
+const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function apply(d,o){
+  d=structuredClone(d);
+  if(o.t==='meta')Object.assign(d.meta,o.it);
+  if(o.t==='clean')for(const k of['moments','people','letters'])d[k]=d[k].filter(x=>!x.demo);
+  if(o.t==='del')d[o.k]=d[o.k].filter(x=>x.id!==o.id);
+  if(o.t==='put'){const i=d[o.k].findIndex(x=>x.id===o.it.id);i<0?d[o.k].push(o.it):d[o.k][i]=o.it;if(o.k==='people'){const me=o.it,q=i=>d.people.find(p=>p.id===i),pair=(a,b)=>{for(const p of d.people)if(p!==a&&p!==b&&(p.partner===a.id||p.partner===b.id))p.partner='';a.partner=b.id;b.partner=a.id};for(const p of d.people)if(p!==me&&p.partner===me.id&&me.partner!==p.id)p.partner='';if(q(me.partner))pair(me,q(me.partner));const ch=o.rel&&q(o.rel);if(ch){ch.parents=[...(ch.parents||[]),me.id].slice(0,2);const s=q(ch.parents.find(i=>i!==me.id));if(s&&!s.partner&&!me.partner)pair(me,s)}}}
+  const ids=new Set(d.people.map(p=>p.id));d.people.forEach(p=>{p.parents=(p.parents||[]).filter(i=>ids.has(i));if(!ids.has(p.partner))p.partner=''});d.moments.forEach(m=>m.who=(m.who||[]).filter(i=>ids.has(i)));return d;
+}
+async function commit(o,msg){
+  const d=apply(D,o);
+  if(LOCAL){D=d;F='all';dlg.close();render();toast(msg);return}
+  store.set('op',o);store.set('flash',{msg,y:scrollY});if(!dlg.open)toast(T('Сохраняю…'));
+  try{await art.publish(build(d));store.set('op',null);D=d;F='all';dlg.close();render();toast(msg)}
+  catch(e){
+    if(e?.code==='conflict'){store.set('flash',{msg:'',y:scrollY});return}
+    store.set('op',null);store.set('flash',null);
+    const m=/not_|consent|capab/.test(e?.code||'')?T('У вас доступ только для просмотра. Попросите владельца сделать вас редактором.'):e?.code==='rate_limited'?T('Слишком часто. Подождите минуту и сохраните ещё раз.'):T('Не сохранилось. Проверьте интернет и попробуйте ещё раз.');
+    dlg.open?err(m):toast(m);
+  }
+}
+let tt;function toast(s,btn,fn){const t=$('#toast');t.textContent=s;if(btn){const b=document.createElement('button');b.textContent=btn;b.onclick=()=>{t.hidden=true;fn()};t.append(b)}t.hidden=false;clearTimeout(tt);if(!btn)tt=setTimeout(()=>t.hidden=true,4200)}
+
+/* ---------- запуск ---------- */
+render();size();setInterval(clock,1000);if(!calm)requestAnimationFrame(loop);
+const fl=store.get('flash');store.set('flash',null);
+if(fl){document.documentElement.style.scrollBehavior='auto';scrollTo(0,fl.y);document.documentElement.style.scrollBehavior='';if(fl.msg){store.set('op',null);toast(fl.msg)}}
+const snap=()=>cur&&dlg.open?{kind:cur.kind,id:cur.id,rel:cur.rel,keep:cur.keep,vals:[...dlg.querySelectorAll('input:not([type=file]),textarea,select')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])}:{};
+window.claude?.hot?.snapshot?.(snap);
+const can=()=>{
+  edit=true;render();
+  const o=store.get('op');if(o){store.set('op',null);dlg.close();toast(T('Пока вы писали, альбом изменил кто-то ещё. Ваша правка цела.'),T('Сохранить её'),()=>commit(o,T('Сохранено')));return}
+  const back=d=>{if(d?.kind&&KIND()[d.kind]){form(d.kind,d.id&&D[KIND()[d.kind][0]].find?.(x=>x.id===d.id),d.vals,d.rel?{rel:d.rel}:null);if(d.keep)cur.keep=d.keep;previews()}};
+  const h=window.claude?.hot;if(h?.ready)h.ready(back);else if(h?.data)back(h.data);
+};
+if(LOCAL){can();window.__build=()=>build(D);window.__tune=[tone,desk,SCORE,BEAT,TUNE]}
+else if(window.claude?.use)(async()=>{
+  const[a,s,u]=await Promise.all(['artifact','assets','user'].map(n=>claude.use(n).catch(()=>null)));
+  art=a;assets=s;if(art&&assets&&(await u?.canEdit?.().catch(()=>false)))can();
+})();
+}</script>
+</body>
+</html>
